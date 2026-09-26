@@ -44,35 +44,19 @@
   </div>
 
   <section class="section">
-    <div class="cards">
-      <div class="card">
-        <h3>CNCI Achiever Award 2017</h3>
-        <p><strong>Date:</strong> 2017</p>
-        <p>Balasooriya Hospital received the CNCI Achiever Award — Gold (Provincial),
-          Silver (National) — from the Ceylon National Chamber of Industries.</p>
-      </div>
-      <div class="card">
-        <h3>National Business Excellence Awards 2017</h3>
-        <p><strong>Date:</strong> 2017</p>
-        <p>Awarded Gold at the National Business Excellence Awards 2017.</p>
-      </div>
-      <div class="card">
-        <h3>Wayamba Health Excellence Award 2015</h3>
-        <p><strong>Date:</strong> 2015</p>
-        <p>Recognized as Best Private Hospital at the Wayamba Health Excellence Awards.</p>
-      </div>
-    </div>
-    <p style="margin-top:1.5rem;">Checked balasooriyahospital.lk — the live site does not
-      publish dated news/event posts (only a general COVID-era announcement banner), so the
-      cards above use confirmed award history instead of invented announcements. Once the
-      hospital confirms whether news/events will be updated manually or need a lightweight
-      CMS, this page can carry real ongoing announcements.</p>
+    <div id="news-filters" class="filter-bar"></div>
+    <div id="news-list" class="cards" data-filter="all"></div>
+    <p class="muted" style="margin-top:1.5rem;" data-i18n="news.note">The hospital does not
+      currently publish a dated news feed, so this section carries confirmed award and
+      accreditation history. New announcements will appear here as they are issued.</p>
   </section>
 
   <footer class="site-footer">
     <p data-i18n="common.footer">&copy; 2026 Balasooriya Pvt Hospital. All rights reserved.</p>
   </footer>
 
+  <script src="js/news-data.js"></script>
+  <script src="js/news.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
