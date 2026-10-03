@@ -162,6 +162,18 @@
     'news.notFound': 'ලිපිය හමු නොවීය',
     'news.notFoundBody': 'එම අයිතමය සොයාගත නොහැකි විය. සබැඳිය කල් ඉකුත් වී තිබිය හැක.',
 
+    // --- careers ---
+    'careers.openings': 'විවෘත තනතුරු',
+    'careers.howToApply': 'අයදුම් කරන ආකාරය',
+    'careers.applyIntro': 'බාලසූරිය රෝහල (පුද්) සමාගමේ මානව සම්පත් කළමනාකරු අමතන්න:',
+    'careers.phone': 'දුරකථන:',
+    'careers.email': 'විද්‍යුත් තැපෑල:',
+    'careers.requirements': 'සුදුසුකම්',
+    'careers.backToAll': '← සියලු තනතුරු',
+    'careers.notFound': 'තනතුර හමු නොවීය',
+    'careers.notFoundBody': 'එම තනතුර සොයාගත නොහැකි විය. සබැඳිය කල් ඉකුත් වී තිබිය හැක.',
+    'careers.closedNotice': 'මෙම තනතුර දැන් වසා ඇත. පැරණි සබැඳි පැහැදිලි වන පරිදි එය මෙහි තබා ඇත.',
+
     // --- shared ---
     'common.viewDepartment': 'අංශය බලන්න →',
     'common.viewProfile': 'තොරතුරු බලන්න →',
