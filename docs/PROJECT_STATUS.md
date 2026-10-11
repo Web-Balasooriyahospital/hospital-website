@@ -1,128 +1,109 @@
 # Project Status — All Three Systems
 
-A single view of where the three hospital systems actually stand, and where
-that differs from the 78-week plan.
+Last updated: Sunday, 11 October 2026 (Week 15 wrap-up)
 
-Last reviewed: **23 August 2026** (end of Week 7 of 78).
+Previous version was written on 23 August and had gone stale in a way worth
+recording: it described the Patient Management System and the Inventory
+System as "ahead of plan" on the strength of route code written during
+Phase A. That code was Phase B work sitting in Phase A weeks, and it has
+since been removed. Both systems are now where the plan says they should
+be — groundwork only. This document is corrected accordingly.
 
 ## Summary
 
-| System | Plan position | Actual position |
+| System | Phase A expectation | Where it actually is |
 |---|---|---|
-| Hospital Website | Week 7 of 35 — on track | On track, live |
-| Patient Management System | Groundwork until Week 36 | **Working backend already built** |
-| Hospital Inventory System | Groundwork until Week 36 | **Working backend already built** |
+| **Hospital website** | Priority build through Week 35 | On plan, and ahead on language |
+| **Patient Management System** | Groundwork only — research, interviews, specs | Groundwork only ✔ |
+| **Hospital Inventory System** | Groundwork only | Groundwork only ✔ |
 
-The website is where the plan expects it. Both backend systems are
-substantially ahead of it, and this document exists because that gap was not
-recorded anywhere — the weekly plans kept describing them as "groundwork"
-long after real code existed.
+Phase B — the full build of the two internal systems — starts at Week 36.
+Nothing in either repository should be a working feature before then.
 
 ## 1. Hospital Website — on plan, live
 
-<https://web-balasooriyahospital.github.io/hospital-website>
+Live at `web-balasooriyahospital.github.io/hospital-website`, deploying from
+`master` on push.
 
-Weeks 1–7 delivered as scheduled: discovery, sitemap and content, wireframes,
-visual design, design sign-off, environment setup, and the homepage build.
+**Built:** 14 pages. Home, about, services, doctors (28 consultants with
+search), departments (20, with profile pages), insurance, news, careers,
+booking, contact, plus doctor, department, article and vacancy detail pages.
 
-12 pages live with real hospital content. Doctor and department profile pages
-were built in Week 7, ahead of their Week 9–10 slot, because the data-driven
-approach made them cheap once the specialist list existed.
+**Ahead of plan:** Sinhala across every page. Multi-language infrastructure
+sits at Weeks 19–20 in the project file; it shipped in Week 10 after the
+20 September discussion about the home page language selection. That buys
+back roughly four weeks later in Phase A.
 
-**Genuinely blocked** (waiting on the hospital, not on development):
+**This period (Weeks 13–17):**
 
-- Doctor and facility photos — placeholders in use.
-- Accepted insurance providers — not published anywhere; `insurance.html`
-  still shows placeholder providers.
-- Department floor and room numbers.
-- Whether News & Events needs a CMS or manual edits.
+| Week | Delivered |
+|---|---|
+| 13 | News section rebuilt as records, with filtering and article pages |
+| 14 | Careers rebuilt as records, with vacancy pages and open/closed handling |
+| 15 | Full-site QA pass 1 — 13 checks over 14 pages, no issues; mid-project review |
+| 16 | CMS integration: Decap config, editor page, roles and permissions |
+| 17 | Content migrated into `content/*.json`, with a loader and a fallback |
 
-**Known limitation:** the contact and booking forms are front-end only. There
-is no backend, so neither transmits anything. Both say so plainly on submit
-and give the reception number rather than showing a false confirmation.
+**Known limitation.** With JavaScript disabled, the four detail pages
+(doctor, department, article, vacancy) cannot be reached. Accepted for
+detail views. It is also why the emergency bar — ETU and ambulance numbers —
+is plain markup on every page and is never rendered by script and never
+editable through the CMS.
 
-## 2. Patient Management System — ahead of plan
+## 2. Patient Management System — groundwork only, as planned
 
-The plan has this as light groundwork (interviews, specs, research) until
-Week 36. In practice a working backend was built on 27–28 June 2026, before
-the website project even started, and has been extended since.
+No feature code. Phase A gives this system research, interviews, compliance
+review, architecture and specs; the build is Week 36+.
 
-**Built and committed:**
+**Groundwork to date:** workflow interview (Wk 1), compliance and PDPA
+research (Wk 4), appointment app scope (Wk 13), booking request backend
+design (Wk 14), patient identity options (Wk 16).
 
-- 8 tables: users, patients, counters, counter_assignments, queue_tickets,
-  audit_log, appointments, visit_records
-- Patient registration with auto IDs (`PT-2026-XXXXX`), validation, PDPA
-  consent capture
-- Live queue with a "Now Serving" counter updating over Socket.IO
-- Row-level locking fix for the queue-number conflict when two staff called
-  the same ticket at once
-- Staff accounts and role-based access control (admin / doctor / nurse /
-  receptionist), counter and shift assignment
-- Appointment booking with transactional overlap checking
-- Visit records with one-record-per-appointment enforcement
-- Audit logging on reads as well as writes, for PDPA traceability
+**The question that keeps recurring:** the hospital publishes consultation
+hours and patients queue by arrival. There is no appointment grid. An app
+or a booking page that shows bookable times needs the hospital to decide
+whether consultants work to fixed slots at all — a scheduling decision, not
+a software one.
 
-**Not done:**
+## 3. Hospital Inventory System — groundwork only, as planned
 
-- Only the live queue has a UI. Appointments, visit records and staff admin
-  are API-only.
-- Never run against a real database — no environment has been provisioned.
-- `npm test` is wired up but no test files exist.
+No feature code. Same reasoning as above.
 
-**Groundwork tasks the plan scheduled, all completed on time:** Week 1
-workflow interviews, Week 3 card technology research, Week 4 data-protection
-research, Week 6 schema design, Week 7 AI provider and data-agreement
-research.
+**Groundwork to date:** process interview (Wk 2), feature list (Wk 5),
+schema specification (Wk 8), stock take and reconciliation research (Wk 11),
+reporting requirements (Wk 15), supplier performance (Wk 17).
 
-## 3. Hospital Inventory System — ahead of plan
-
-Same situation. Backend built 8 August 2026 against the Week 5 feature list.
-
-**Built and committed:**
-
-- 6 tables: users, departments, suppliers, stock_items, stock_transactions,
-  requisitions
-- Stock tracking with every movement recorded atomically against an audit
-  trail
-- Expiry alerts with a configurable warning window, replacing the manual
-  monthly review the pharmacy described
-- Per-item reorder thresholds with a low-stock endpoint
-- Requisition flow: request → approve/reject → fulfil, where fulfilment
-  records the stock receipt in the same transaction so quantity and status
-  cannot drift apart
-- Department usage reporting for budget planning
-
-**Not done:**
-
-- Minimal frontend only.
-- Never run against a real database.
-- Requisition approval is not wired to the finance system.
-- Expiry alerts are logged server-side but have no notification channel
-  (email/SMS/in-app).
+**One question has now blocked four separate pieces of groundwork:** there
+is no unit cost anywhere in the specified schema. It blocks stock valuation,
+the tiered requisition approval, costing a stock-take variance, and judging
+whether a faster supplier is worth a higher price. It has been outstanding
+since Week 2 and should be escalated rather than noted a fifth time.
 
 ## IT support
 
-A weekly IT support slot runs alongside development. It had no written record
-until 25 August 2026 — see [`IT_SUPPORT_LOG.md`](IT_SUPPORT_LOG.md).
+Two tickets this quarter, both resolved:
 
-One ticket has been formally raised: **#001**, pharmacy counter POS not
-printing receipts (7 August, resolved in 24 minutes). Writing it up showed it
-was the second failure from the same cause — a Windows update resetting
-printer configuration — after the reception printer on 27 June. A printer test
-print is now part of the weekly checklist.
+| # | Date | Issue |
+|---|---|---|
+| 001 | 7 Aug | Pharmacy Counter 2 POS not printing receipts |
+| 002 | 23 Aug | LAB computer shutting itself down |
+| — | 19 Sep | Microsoft Office activation on the admin office PC (remote, Quick Assist) |
 
 ## What needs a decision
 
-These are not development tasks:
+None of these is development work. Each is a question for the hospital.
 
-1. **GitHub Pages source** — the deploy workflow needs Settings → Pages →
-   Source switched to "GitHub Actions". Until then the workflow run fails,
-   though the site stays up via the branch deploy.
-2. **Content from the hospital** — photos, the insurance provider list,
-   department floor numbers.
-3. **The plan itself.** Both backend systems being ~29 weeks ahead of a plan
-   that still calls them "groundwork" makes weekly reporting misleading.
-   Either the plan should be re-baselined, or the backend work should be
-   paused so it matches. That is a management call, not a developer one.
-4. **Deferring feature updates on the counter machines**, proposed after
-   ticket #001.
+| Item | Needed from | Blocking |
+|---|---|---|
+| Sinhala review of department and specialty names | Clinical staff | Live now, developer-written. A wrong department name sends a patient to the wrong floor |
+| Doctor photographs | Admin office | 26 of 28 consultants show initials |
+| Doctor biographies | Admin office | Profile pages show a placeholder |
+| Accepted insurance providers | Billing | Insurance page shows placeholders |
+| Department floor and room numbers | Facilities | "Where to find us" is address-only |
+| Unit cost for stock items | Finance | Four pieces of inventory groundwork |
+| Fixed appointment slots, or keep arrival order | Clinical / scheduling | The entire booking and app direction |
+| Who gets CMS write access | Admin office | Week 18 staff training |
+
+The Sinhala review is the one worth pushing. It is twenty minutes of a
+Sinhala-speaking clinician's time, the content is already live, and the
+failure mode is a patient going to the wrong place.
