@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Kept out of search results: this is a staff tool, not a public page. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Content Editor — Balasooriya Pvt Hospital</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+    .cms-fallback {
+      max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem;
+      color: #16202b; line-height: 1.6;
+    }
+    .cms-fallback h1 { color: #0b5ea8; font-size: 1.4rem; }
+    .cms-fallback code { background: #f1f4f8; padding: 0.1rem 0.35rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <!-- Shown only if the CMS script does not load. Without this the page is
+       blank, and a member of staff has no way to tell whether they are
+       signed out, offline, or looking at something broken. -->
+  <div class="cms-fallback" id="cms-fallback">
+    <h1>Content editor</h1>
+    <p>The editor has not loaded. That usually means one of:</p>
+    <ul>
+      <li>no internet connection</li>
+      <li>you are not signed in to GitHub, or your account does not have access to this repository</li>
+      <li>the editor script could not be reached</li>
+    </ul>
+    <p>Content can still be edited directly in the repository under
+      <code>content/</code> if you have write access.</p>
+    <p>If this keeps happening, contact IT.</p>
+  </div>
+
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // The CMS replaces the whole body once it initialises, so if it got
+    // this far the fallback has already gone. This only covers the case
+    // where the script loaded but did not start.
+    window.addEventListener('load', function () {
+      if (window.CMS) {
+        var fb = document.getElementById('cms-fallback');
+        if (fb) fb.remove();
+      }
+    });
+  </script>
+</body>
+</html>
