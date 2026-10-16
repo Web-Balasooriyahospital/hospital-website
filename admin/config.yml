@@ -1,0 +1,109 @@
+# Decap CMS configuration.
+#
+# Why a Git-based CMS: the site is static and deploys from GitHub Pages. A
+# conventional CMS needs a server and a database the hospital does not have
+# and would have to pay for monthly. Decap commits edits straight back to
+# this repository, which triggers the deploy workflow that already exists.
+# No new hosting, no second place for patient-facing content to live.
+#
+# ROLES AND PERMISSIONS come from GitHub repository access rather than from
+# a user table inside the CMS:
+#
+#   Admin  — repository admin. Can edit anything and merge.
+#   Editor — write access. Edits land as a pull request for review.
+#   Viewer — read access. Can open the CMS but cannot save.
+#
+# That is deliberate. A separate user list inside the CMS would be a second
+# set of accounts for someone to maintain and forget, and the hospital
+# already manages who may touch the repository.
+
+backend:
+  name: github
+  repo: Web-Balasooriyahospital/hospital-website
+  branch: master
+  # Editorial workflow puts a save behind a pull request rather than writing
+  # straight to the live branch. For a hospital site, someone other than the
+  # author should see a change before patients do.
+  open_authoring: false
+
+publish_mode: editorial_workflow
+
+media_folder: "images/uploads"
+public_folder: "/hospital-website/images/uploads"
+
+# The site is bilingual, so every editable text field has a Sinhala twin.
+# Sinhala fields are optional throughout: a missing translation falls back
+# to English on the page, which is safe, whereas forcing a translator to
+# fill a box to save a record produces worse Sinhala than leaving it blank.
+collections:
+  - name: "news"
+    label: "News & Announcements"
+    label_singular: "News item"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{dateNote}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: "title",      label: "Title (English)",  widget: "string" }
+      - { name: "titleSi",    label: "Title (Sinhala)",  widget: "string", required: false }
+      - { name: "date",       label: "Date",             widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: "dateNote",   label: "Date shown",       widget: "string", hint: "What appears on the card, e.g. 2017 or Ongoing. Use this when the exact day is not known." }
+      - { name: "category",   label: "Category (English)", widget: "select", options: ["Award", "Accreditation", "Service", "Announcement", "Event"] }
+      - { name: "categorySi", label: "Category (Sinhala)", widget: "string", required: false }
+      - { name: "summary",    label: "Summary (English)", widget: "text" }
+      - { name: "summarySi",  label: "Summary (Sinhala)", widget: "text", required: false }
+      - { name: "body",       label: "Body (English)",   widget: "list", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
+      - { name: "bodySi",     label: "Body (Sinhala)",   widget: "list", required: false, field: { name: "paragraph", label: "Paragraph", widget: "text" } }
+
+  - name: "vacancies"
+    label: "Vacancies"
+    label_singular: "Vacancy"
+    folder: "content/vacancies"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}{{#if open}}{{else}} (closed){{/if}}"
+    fields:
+      - { name: "title",          label: "Job title (English)", widget: "string" }
+      - { name: "titleSi",        label: "Job title (Sinhala)", widget: "string", required: false }
+      - { name: "department",     label: "Department (English)", widget: "string" }
+      - { name: "departmentSi",   label: "Department (Sinhala)", widget: "string", required: false }
+      - { name: "type",           label: "Type (English)", widget: "string", hint: "e.g. Full time, shift work" }
+      - { name: "typeSi",         label: "Type (Sinhala)", widget: "string", required: false }
+      - { name: "posted",         label: "Posted",  widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      # Closing a role rather than deleting it keeps older links working:
+      # an applicant who follows one is told the post has gone instead of
+      # hitting a dead page.
+      - { name: "open",           label: "Still open", widget: "boolean", default: true }
+      - { name: "summary",        label: "Summary (English)", widget: "text" }
+      - { name: "summarySi",      label: "Summary (Sinhala)", widget: "text", required: false }
+      - { name: "requirements",   label: "Requirements (English)", widget: "list", field: { name: "item", label: "Requirement", widget: "string" } }
+      - { name: "requirementsSi", label: "Requirements (Sinhala)", widget: "list", required: false, field: { name: "item", label: "Requirement", widget: "string" } }
+
+  - name: "doctors"
+    label: "Consultants"
+    label_singular: "Consultant"
+    folder: "content/doctors"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: "name",       label: "Name", widget: "string", hint: "Left in Latin script in both languages — transliterating a consultant's name makes them harder to match against a referral letter." }
+      - { name: "specialty",  label: "Specialty (English)", widget: "string" }
+      - { name: "department", label: "Department", widget: "relation", collection: "departments", search_fields: ["name"], value_field: "id", display_fields: ["name"] }
+      - { name: "photo",      label: "Photograph", widget: "image", required: false, hint: "Optional. Initials are shown when there is no photograph." }
+      - { name: "bio",        label: "Qualifications and background", widget: "text", required: false }
+
+  - name: "departments"
+    label: "Departments"
+    label_singular: "Department"
+    folder: "content/departments"
+    create: true
+    slug: "{{id}}"
+    fields:
+      - { name: "id",          label: "Slug", widget: "string", hint: "Used in the page URL. Do not change it once the page is published — existing links would break." }
+      - { name: "name",        label: "Name (English)", widget: "string" }
+      - { name: "nameSi",      label: "Name (Sinhala)", widget: "string", required: false, hint: "Needs sign-off from clinical staff. A wrong department name sends a patient to the wrong floor." }
+      - { name: "summary",     label: "Short summary", widget: "string" }
+      - { name: "description", label: "Description", widget: "text" }
+      - { name: "group",       label: "Group", widget: "select", options: ["Core", "Diagnostic", "Specialist", "Support"] }
+      - { name: "directLine",  label: "Direct telephone line", widget: "string", required: false, hint: "Only if the hospital publishes one for this department." }
