@@ -88,5 +88,7 @@ function initCareers() {
   renderVacancy();
 }
 
-document.addEventListener('DOMContentLoaded', initCareers);
+// The loader swaps in the CMS content before this fires, so the listing
+// is drawn once from whichever copy won rather than flashing between them.
+document.addEventListener('contentready', initCareers);
 document.addEventListener('languagechange', initCareers);

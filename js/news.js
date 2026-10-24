@@ -115,7 +115,9 @@ function initNews() {
   renderArticle();
 }
 
-document.addEventListener('DOMContentLoaded', initNews);
+// The loader swaps in the CMS content before this fires, so the listing
+// is drawn once from whichever copy won rather than flashing between them.
+document.addEventListener('contentready', initNews);
 // Titles and summaries are translated, so the whole view is rebuilt on a
 // language change rather than patched.
 document.addEventListener('languagechange', initNews);
