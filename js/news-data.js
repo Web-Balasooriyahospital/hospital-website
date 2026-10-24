@@ -114,3 +114,9 @@ function newsField(record, field) {
   const si = document.documentElement.lang === 'si';
   return (si && record[field + 'Si']) ? record[field + 'Si'] : record[field];
 }
+
+// Exposed on window so the content loader can swap in the CMS copy.
+// A top-level `const` lives in script scope, not on window, so without
+// this the loader silently found nothing to replace and every page
+// quietly kept rendering the bundled records.
+window.NEWS = NEWS;
