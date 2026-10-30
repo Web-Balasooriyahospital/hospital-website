@@ -48,45 +48,45 @@ collections:
       - name: "news"
         label: "News & Announcements"
         file: "content/news.json"
-        description: "Announcements, awards and accreditations. Newest first on the site."
+        description: "Announcements, awards and accreditations. The site sorts these by date on its own - you do not need to reorder the list. Saving sends the change for approval; it is not live straight away."
         fields:
           - name: "items"
             label: "News items"
             widget: "list"
             summary: "{{fields.title}} — {{fields.dateNote}}"
             fields:
-              - { name: "id",         label: "Slug", widget: "string", hint: "Used in the article URL. Do not change it once published - existing links would break." }
-              - { name: "title",      label: "Title (English)", widget: "string" }
-              - { name: "titleSi",    label: "Title (Sinhala)", widget: "string", required: false }
-              - { name: "date",       label: "Date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-              - { name: "dateNote",   label: "Date shown", widget: "string", hint: "What appears on the card, e.g. 2017 or Ongoing. Use this where the exact day is not known." }
-              - { name: "category",   label: "Category (English)", widget: "select", options: ["Award", "Accreditation", "Service", "Announcement", "Event"] }
-              - { name: "categorySi", label: "Category (Sinhala)", widget: "string", required: false }
-              - { name: "summary",    label: "Summary (English)", widget: "text" }
-              - { name: "summarySi",  label: "Summary (Sinhala)", widget: "text", required: false }
-              - { name: "body",       label: "Body (English)", widget: "list", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
-              - { name: "bodySi",     label: "Body (Sinhala)", widget: "list", required: false, field: { name: "paragraph", label: "Paragraph", widget: "text" } }
+              - { name: "id",         label: "Slug", widget: "string", hint: "Short web-address name, lowercase with hyphens: new-dental-unit. Do not change it once published - existing links would break." }
+              - { name: "title",      label: "Title (English)", widget: "string", hint: "Keep under about 70 characters so it does not wrap awkwardly on a phone." }
+              - { name: "titleSi",    label: "Title (Sinhala)", widget: "string", required: false, hint: "Optional. Leave blank and the site shows the English - that is safe." }
+              - { name: "date",       label: "Date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The real date. Used for sorting, not shown on the card." }
+              - { name: "dateNote",   label: "Date shown", widget: "string", hint: "What visitors see, typed exactly as you write it: 2017, Ongoing, March 2026. Use this where the exact day is not known." }
+              - { name: "category",   label: "Category (English)", widget: "select", options: ["Award", "Accreditation", "Service", "Announcement", "Event"], hint: "Drives the filter buttons on the news page." }
+              - { name: "categorySi", label: "Category (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
+              - { name: "summary",    label: "Summary (English)", widget: "text", hint: "Two or three sentences. Shown on the news listing and in search results, so it has to make sense on its own." }
+              - { name: "summarySi",  label: "Summary (Sinhala)", widget: "text", required: false, hint: "Optional - falls back to English." }
+              - { name: "body",       label: "Body (English)", widget: "list", hint: "One box per paragraph. Press Add Paragraph rather than Enter twice, or the text runs together on the page.", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
+              - { name: "bodySi",     label: "Body (Sinhala)", widget: "list", required: false, hint: "Optional - falls back to the English body.", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
 
       - name: "vacancies"
         label: "Vacancies"
         file: "content/vacancies.json"
-        description: "Open positions. Close a filled role rather than deleting it, so older links still explain themselves."
+        description: "Open positions. When a role is filled, switch Still open off - do not delete the entry. The page then stays up and explains that the role is filled, so anyone who saved the link gets an answer rather than an error."
         fields:
           - name: "items"
             label: "Vacancies"
             widget: "list"
             summary: "{{fields.title}}"
             fields:
-              - { name: "id",             label: "Slug", widget: "string" }
+              - { name: "id",             label: "Slug", widget: "string", hint: "Short web-address name, lowercase with hyphens: staff-nurse-theatre. Do not change it once published." }
               - { name: "title",          label: "Job title (English)", widget: "string" }
-              - { name: "titleSi",        label: "Job title (Sinhala)", widget: "string", required: false }
-              - { name: "department",     label: "Department (English)", widget: "string" }
-              - { name: "departmentSi",   label: "Department (Sinhala)", widget: "string", required: false }
+              - { name: "titleSi",        label: "Job title (Sinhala)", widget: "string", required: false, hint: "Optional. Leave blank and the site shows the English." }
+              - { name: "department",     label: "Department (English)", widget: "string", hint: "Write it as staff would say it, e.g. Operation Theatre." }
+              - { name: "departmentSi",   label: "Department (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "type",           label: "Type (English)", widget: "string", hint: "e.g. Full time, shift work" }
-              - { name: "typeSi",         label: "Type (Sinhala)", widget: "string", required: false }
-              - { name: "posted",         label: "Posted", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
-              - { name: "open",           label: "Still open", widget: "boolean", default: true }
-              - { name: "summary",        label: "Summary (English)", widget: "text" }
-              - { name: "summarySi",      label: "Summary (Sinhala)", widget: "text", required: false }
-              - { name: "requirements",   label: "Requirements (English)", widget: "list", field: { name: "item", label: "Requirement", widget: "string" } }
-              - { name: "requirementsSi", label: "Requirements (Sinhala)", widget: "list", required: false, field: { name: "item", label: "Requirement", widget: "string" } }
+              - { name: "typeSi",         label: "Type (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
+              - { name: "posted",         label: "Posted", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The date the role was advertised." }
+              - { name: "open",           label: "Still open", widget: "boolean", default: true, hint: "Switch this off when the role is filled. Do not delete the entry - older links would break." }
+              - { name: "summary",        label: "Summary (English)", widget: "text", hint: "Two or three sentences describing the role. Shown on the careers listing." }
+              - { name: "summarySi",      label: "Summary (Sinhala)", widget: "text", required: false, hint: "Optional - falls back to English." }
+              - { name: "requirements",   label: "Requirements (English)", widget: "list", hint: "One box per requirement. Press Add Requirement for each.", field: { name: "item", label: "Requirement", widget: "string" } }
+              - { name: "requirementsSi", label: "Requirements (Sinhala)", widget: "list", required: false, hint: "Optional - falls back to the English list.", field: { name: "item", label: "Requirement", widget: "string" } }
