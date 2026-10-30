@@ -32,6 +32,8 @@
     <p>Content can still be edited directly in the repository under
       <code>content/</code> if you have write access.</p>
     <p>If this keeps happening, contact IT.</p>
+    <p><a href="https://github.com/Web-Balasooriyahospital/hospital-website/blob/master/docs/CMS_STAFF_TRAINING.md">How to use this editor</a>
+      — the staff guide, which does not need the editor to be working.</p>
   </div>
 
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
@@ -43,6 +45,34 @@
       if (window.CMS) {
         var fb = document.getElementById('cms-fallback');
         if (fb) fb.remove();
+      }
+    });
+
+    // Put the staff guide in the editor's own sidebar. Staff asked the same
+    // handful of questions in training - mostly "why has the site not
+    // changed yet" - and a link they have to go and find in an email is a
+    // link nobody opens. Wrapped because this is an optional extra: if the
+    // API is renamed in a later Decap version the editor itself must still
+    // start, so a failure here is swallowed deliberately.
+    window.addEventListener('load', function () {
+      if (!window.CMS || typeof window.CMS.registerAdditionalLink !== 'function') return;
+      var base = 'https://github.com/Web-Balasooriyahospital/hospital-website/blob/master/docs/';
+      try {
+        window.CMS.registerAdditionalLink({
+          id: 'staff-guide',
+          title: 'How to use this editor',
+          data: base + 'CMS_STAFF_TRAINING.md',
+          options: { icon: 'page' }
+        });
+        window.CMS.registerAdditionalLink({
+          id: 'quick-reference',
+          title: 'Quick reference (1 page)',
+          data: base + 'CMS_QUICK_REFERENCE.md',
+          options: { icon: 'page' }
+        });
+      } catch (e) {
+        // Help links are a convenience, never a reason for the editor to
+        // fail to load.
       }
     });
   </script>
