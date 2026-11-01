@@ -78,5 +78,25 @@ leaving it blank.
 
 - [ ] Hospital to confirm who gets Write access
 - [ ] GitHub OAuth app registered for the editor sign-in
-- [ ] Week 17: migrate the existing records into `content/`
-- [ ] Week 18: staff training
+- [x] Week 17: migrate the existing records into `content/`
+- [x] Week 18: staff training **materials** written —
+      [guide](CMS_STAFF_TRAINING.md),
+      [quick reference](CMS_QUICK_REFERENCE.md), field hints in the editor,
+      and a content validator (`npm run check:content`)
+- [ ] Week 18: training **session** not yet run — see below
+
+### Why the session has not happened
+
+The materials are done and the editor now explains itself as staff type.
+The session itself cannot be booked because two of the items above are
+still outstanding and both are prerequisites, not nice-to-haves:
+
+1. **Nobody has been given Write access**, so there is no one to train.
+2. **The GitHub OAuth app is not registered**, so the sign-in button does
+   nothing — staff could not log in during the session even if they
+   attended.
+
+A 45-minute session plan is ready at the end of
+[CMS_STAFF_TRAINING.md](CMS_STAFF_TRAINING.md). It needs a staging address
+to run against so that practice items cannot reach patients. Once access
+and OAuth are sorted it can be booked on a week's notice.
