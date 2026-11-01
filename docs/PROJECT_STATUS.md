@@ -1,6 +1,6 @@
 # Project Status — All Three Systems
 
-Last updated: Sunday, 11 October 2026 (Week 15 wrap-up)
+Last updated: Sunday, 1 November 2026 (Week 18 wrap-up)
 
 Previous version was written on 23 August and had gone stale in a way worth
 recording: it described the Patient Management System and the Inventory
@@ -34,7 +34,7 @@ sits at Weeks 19–20 in the project file; it shipped in Week 10 after the
 20 September discussion about the home page language selection. That buys
 back roughly four weeks later in Phase A.
 
-**This period (Weeks 13–17):**
+**This period (Weeks 13–18):**
 
 | Week | Delivered |
 |---|---|
@@ -43,6 +43,24 @@ back roughly four weeks later in Phase A.
 | 15 | Full-site QA pass 1 — 13 checks over 14 pages, no issues; mid-project review |
 | 16 | CMS integration: Decap config, editor page, roles and permissions |
 | 17 | Content migrated into `content/*.json`, with a loader and a fallback |
+| 18 | CMS staff training: guide, quick reference, in-editor field hints, content validator |
+
+**Week 18 did not fully close.** The training *materials* are written and
+the editor now explains itself as staff type. The training *session* cannot
+be booked: nobody has been given CMS write access and the GitHub OAuth app
+is not registered, so there is no one to train and the sign-in button does
+nothing. Both are hospital-side. Detail in
+[CMS_ROLES.md](CMS_ROLES.md).
+
+**Correction to the note above about being ahead on language.** That claim
+needs qualifying. The site is English and Sinhala on every page, which is
+genuinely ahead of the Week 19–20 slot in the project file. But the engine
+behind it handles exactly two languages — one dictionary and a boolean —
+and Tamil has not been started in the repository at all, despite Puttalam
+District having a substantial Tamil-speaking population. Weeks 19–21 are
+planned around that in
+[WEEK19_21_PLAN.md](WEEK19_21_PLAN.md): a language registry and Tamil
+first, then the site's first accessibility pass.
 
 **Known limitation.** With JavaScript disabled, the four detail pages
 (doctor, department, article, vacancy) cannot be reached. Accepted for
@@ -57,7 +75,8 @@ review, architecture and specs; the build is Week 36+.
 
 **Groundwork to date:** workflow interview (Wk 1), compliance and PDPA
 research (Wk 4), appointment app scope (Wk 13), booking request backend
-design (Wk 14), patient identity options (Wk 16).
+design (Wk 14), patient identity options (Wk 16), card technology
+recommendation (Wk 18).
 
 **The question that keeps recurring:** the hospital publishes consultation
 hours and patients queue by arrival. There is no appointment grid. An app
@@ -102,7 +121,8 @@ None of these is development work. Each is a question for the hospital.
 | Department floor and room numbers | Facilities | "Where to find us" is address-only |
 | Unit cost for stock items | Finance | Four pieces of inventory groundwork |
 | Fixed appointment slots, or keep arrival order | Clinical / scheduling | The entire booking and app direction |
-| Who gets CMS write access | Admin office | Week 18 staff training |
+| Who gets CMS write access, and the OAuth app | Admin office / IT | The Week 18 training session, which cannot be booked without both |
+| Tamil copy for the site | Admin office | Week 20 |
 
 The Sinhala review is the one worth pushing. It is twenty minutes of a
 Sinhala-speaking clinician's time, the content is already live, and the
