@@ -1186,9 +1186,35 @@ html {
    hero title does not overflow on small screens. */
 :root.lang-si .hero h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); }
 
+/* Tamil needs the same treatment for the same reason, with its own stack.
+   Noto Sans Tamil covers Android and anything with Google fonts installed;
+   Latha ships with Windows; Nirmala UI is the newer Windows face. Without
+   one of these a Tamil page renders in boxes, so the list is longer than it
+   looks like it needs to be. */
+:root.lang-ta body,
+:root.lang-ta button,
+:root.lang-ta input,
+:root.lang-ta select,
+:root.lang-ta textarea {
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root.lang-ta body { line-height: 1.75; }
+
+:root.lang-ta h1,
+:root.lang-ta h2,
+:root.lang-ta h3 { line-height: 1.45; }
+
+/* Tamil words run longer than their English equivalents - "Appointment
+   booking" becomes a noticeably wider string - so headings get the same
+   reduction Sinhala has. */
+:root.lang-ta .hero h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); }
+
 /* The emergency bar is the one place where a longer translated string could
    push the phone numbers off screen. Allow it to wrap rather than clip. */
-:root.lang-si .emergency-bar { flex-wrap: wrap; row-gap: 0.25rem; }
+:root.lang-si .emergency-bar,
+:root.lang-ta .emergency-bar { flex-wrap: wrap; row-gap: 0.25rem; }
 
 /* Mobile menu slides open instead of snapping. */
 @media (max-width: 700px) {
