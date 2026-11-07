@@ -37,14 +37,14 @@
     'bar.ambulance': 'அம்புலன்ஸ்:',
 
     // --- navigation ---
-    'nav.home': 'முதற் பக்கம்',
+    'nav.home': 'முகப்பு',
     'nav.about': 'எங்களைப் பற்றி',
     'nav.services': 'சேவைகள்',
     'nav.doctors': 'மருத்துவர்கள்',
     'nav.departments': 'பிரிவுகள்',
     'nav.insurance': 'காப்புறுதி',
     'nav.news': 'செய்திகள்',
-    'nav.careers': 'வேலை வாய்ப்புகள்',
+    'nav.careers': 'வேலைவாய்ப்பு',
     'nav.booking': 'முன்பதிவு',
     'nav.contact': 'தொடர்பு',
 

@@ -1216,6 +1216,40 @@ html {
 :root.lang-si .emergency-bar,
 :root.lang-ta .emergency-bar { flex-wrap: wrap; row-gap: 0.25rem; }
 
+/* The desktop nav does not shrink - it is flex: 0 0 auto, deliberately, so
+   that it never wraps to two rows. The cost is that a translated nav simply
+   pushes the page wider, and measuring found it does: ten English items need
+   784px, Sinhala 1002px, and Tamil 1179px, which put a horizontal scrollbar
+   on a 1280px laptop. Tightening the spacing and dropping a fraction of a
+   step in size brings both scripts back inside the English footprint. Below
+   700px the mobile menu takes over and none of this applies. */
+@media (min-width: 701px) {
+  :root.lang-si .site-header nav ul,
+  :root.lang-ta .site-header nav ul { gap: 0.85rem; }
+
+  :root.lang-si .site-header nav a,
+  :root.lang-ta .site-header nav a { font-size: 0.82rem; }
+
+  /* Tamil is wider still and does not fit on one row at 1280px even after
+     that. The tempting fix is to keep shrinking the text, but 12px
+     navigation on a hospital site read by elderly patients is the wrong
+     trade - and Week 21 is an accessibility pass that would only flag it
+     back. So Tamil is allowed to wrap the header onto a second row
+     instead. A taller header is a far smaller problem than a horizontal
+     scrollbar, which hides the right-hand nav items off screen entirely. */
+  :root.lang-ta .site-header { flex-wrap: wrap; row-gap: 0.4rem; }
+
+  /* Once the header wraps, the nav should take the whole second row rather
+     than sit beside the logo in whatever space is left over. */
+  :root.lang-ta .site-header nav { flex-basis: 100%; }
+
+  /* The language switch normally sits after the nav (order: 3). Leaving it
+     there once the nav is a full-width row pushes it onto a third row of
+     its own. Moving it in front of the nav keeps the header to two rows and
+     puts the switch next to the logo, where it is easier to find anyway. */
+  :root.lang-ta .site-header .lang-switch { order: 1; margin-left: auto; }
+}
+
 /* Mobile menu slides open instead of snapping. */
 @media (max-width: 700px) {
   /* Language switch stays visible on phones - it sits outside the collapsed
@@ -1223,6 +1257,14 @@ html {
   .lang-switch { margin-left: auto; }
   .lang-btn { font-size: 0.72rem; padding: 0.28rem 0.5rem; }
   .site-header .nav-toggle { margin-left: 0.5rem; }
+
+  /* "View all" links are nowrap so the arrow never breaks onto its own line.
+     On a 360px screen a translated one is wider than the page - the Tamil
+     "view all 28 specialists" link measured 355px inside 360px of viewport,
+     and pushed the whole page sideways. Below 700px a wrapped link is the
+     lesser problem, and this applies to every language rather than being
+     patched per translation. */
+  .view-all { white-space: normal; }
 }
 
 @media (max-width: 700px) {
