@@ -8,7 +8,8 @@
     "lint:html": "npx --yes html-validate \"*.html\"",
     "lint:css": "npx --yes stylelint \"css/**/*.css\"",
     "check:content": "node tools/check-content.js",
-    "lint": "npm run lint:html && npm run lint:css && npm run check:content"
+    "check:i18n": "node tools/check-i18n.js",
+    "lint": "npm run lint:html && npm run lint:css && npm run check:content && npm run check:i18n"
   },
   "stylelint": {
     "extends": "stylelint-config-standard"
