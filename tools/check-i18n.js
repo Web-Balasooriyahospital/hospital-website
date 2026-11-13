@@ -50,7 +50,13 @@ function usedKeys(source) {
     });
   }
 
-  // js/*.js may translate directly, e.g. hospitalI18n.translate(lang, 'x.y')
+  // Strings built by script go through i18nText('key', 'English default').
+  // Matching the literal first argument is why that helper takes the key
+  // inline rather than in a variable.
+  var textRe = /i18nText\s*\(\s*'([A-Za-z0-9_.]+)'/g;
+  while ((m = textRe.exec(source)) !== null) keys.push(m[1]);
+
+  // And anything that reaches the engine directly.
   var callRe = /translate\s*\(\s*[^,]+,\s*'([A-Za-z0-9_.]+)'\s*\)/g;
   while ((m = callRe.exec(source)) !== null) keys.push(m[1]);
 

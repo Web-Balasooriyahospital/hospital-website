@@ -210,6 +210,22 @@
     }
   }
 
+  // For text that scripts build rather than text that sits in the markup.
+  //
+  // Elements with data-i18n carry their English in the HTML, which is the
+  // fallback. A string created in JavaScript has no such anchor, so the
+  // English is passed in at the call site and the key is looked up against
+  // it. Before this existed, every such string was a hand-written
+  // `lang === 'si' ? sinhala : english` ternary, which is why none of them
+  // ever showed Tamil.
+  //
+  // Call it with a literal key - tools/check-i18n.js reads these call sites
+  // to work out which keys the site actually uses.
+  window.i18nText = function (key, english) {
+    var translated = translate(current, key);
+    return translated !== null ? translated : english;
+  };
+
   // Exposed for the dictionaries, for the pages that re-render on a language
   // change, and for tools/check-i18n.js.
   window.hospitalI18n = {

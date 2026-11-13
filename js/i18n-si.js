@@ -58,7 +58,6 @@
     'home.factSince': '2009 සිට පුත්තලමට සේවය කරමින්',
     'home.factOpen': 'වසරේ සෑම දිනකම විවෘතව',
     'home.factDoctors': 'විශේෂඥ වෛද්‍යවරු',
-    'home.factIso': '9001 · 14001 · OHSAS 18001',
     'home.newsTitle': 'පුවත් සහ සම්මාන',
     'home.moreNews': 'තවත් පුවත් →',
     'home.visitTitle': 'අපව බැලීමට එන්න',
@@ -69,7 +68,6 @@
 
     // --- home page cards and copy ---
     'home.etu': 'හදිසි ප්‍රතිකාර ඒකකය',
-    'home.etuText': 'දිනපතා පැය 24 පුරා හදිසි ප්‍රතිකාර. අමතන්න',
     'home.specialist': 'විශේෂඥ උපදේශන',
     'home.specialistText': 'වෛද්‍ය, ශල්‍ය, ප්‍රසූති හා නාරිවේද, ළමා රෝග ඇතුළු අංශ රැසක උපදේශක වෛද්‍යවරු.',
     'home.lab': 'රසායනාගාරය',
@@ -147,6 +145,7 @@
     'booking.doctor': 'කැමති වෛද්‍යවරයා',
     'booking.date': 'කැමති දිනය',
     'booking.reason': 'පැමිණීමේ හේතුව',
+    'booking.byPhone': 'ඔබට දුරකථනයෙන් ද වෙන් කරවා ගත හැකිය:',
     'booking.submit': 'ඉල්ලීම යවන්න',
 
     // --- doctor directory ---
@@ -171,11 +170,16 @@
     'careers.notFoundBody': 'එම තනතුර සොයාගත නොහැකි විය. සබැඳිය කල් ඉකුත් වී තිබිය හැක.',
     'careers.closedNotice': 'මෙම තනතුර දැන් වසා ඇත. පැරණි සබැඳි පැහැදිලි වන පරිදි එය මෙහි තබා ඇත.',
 
+    // --- strings that scripts build, not markup (Week 20) ---
+    'directory.noResults': 'ගැලපෙන වෛද්‍යවරයෙක් හමු නොවීය. වෙනත් නමක් හෝ විශේෂත්වයක් උත්සාහ කරන්න.',
+    'directory.found': 'වෛද්‍යවරු {n} දෙනෙක් හමු විය',
+    'careers.closedShort': 'මෙම තනතුර දැන් වසා ඇත.',
+    'careers.noOpenings': 'මේ වන විට විවෘත තනතුරු නොමැත. කරුණාකර නැවත පරීක්ෂා කරන්න.',
+    'news.filterAll': 'සියල්ල',
+    'booking.missingFields': 'කරුණාකර ොබේ නම, දුරකථන අංකය සහ කැමති දිනය උපතා ගන්න.',
+
     // --- shared ---
-    'common.viewDepartment': 'අංශය බලන්න →',
-    'common.viewProfile': 'තොරතුරු බලන්න →',
-    'common.footer': '© 2026 බාලසූරිය පෞද්ගලික රෝහල. සියලු හිමිකම් ඇවිරිණි.',
-    'common.langToggle': 'English'
+    'common.footer': '© 2026 බාලසූරිය පෞද්ගලික රෝහල. සියලු හිමිකම් ඇවිරිණි.'
   };
 
   window.hospitalI18nDicts = window.hospitalI18nDicts || [];
