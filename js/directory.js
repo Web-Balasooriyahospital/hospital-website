@@ -25,15 +25,16 @@
   }
 
   function translateSpecialties() {
-    var si = document.documentElement.lang === 'si';
     cards.forEach(function (card) {
       var el = specialtyEl(card);
       if (!el) return;
       if (!englishSpecialty.has(card)) englishSpecialty.set(card, el.textContent.trim());
       var english = englishSpecialty.get(card);
-      // specialtyFor() falls back to English on its own, so an untranslated
-      // specialty shows in English rather than disappearing.
-      el.textContent = (si && typeof specialtyFor === 'function')
+      // specialtyFor() picks the current language and falls back to English
+      // on its own, so an untranslated specialty shows in English rather
+      // than disappearing. It used to be called only when the language was
+      // Sinhala, which is why Tamil showed nothing but English here.
+      el.textContent = (typeof specialtyFor === 'function')
         ? specialtyFor(english)
         : english;
     });
@@ -66,15 +67,16 @@
       g.wrap.hidden = !any;
     });
 
-    var si = document.documentElement.lang === 'si';
     if (shown === 0) {
-      status.textContent = si
-        ? 'ගැලපෙන වෛද්‍යවරයෙක් හමු නොවීය. වෙනත් නමක් හෝ විශේෂත්වයක් උත්සාහ කරන්න.'
-        : 'No doctors match that search. Try another name or specialty.';
+      status.textContent = i18nText('directory.noResults',
+        'No doctors match that search. Try another name or specialty.');
     } else if (q) {
-      status.textContent = si
-        ? ('වෛද්‍යවරු ' + shown + ' දෙනෙක් හමු විය')
-        : (shown + (shown === 1 ? ' doctor found' : ' doctors found'));
+      // {n} rather than concatenation: where the number sits in the sentence
+      // differs between languages, and gluing it to the front only happens
+      // to read correctly in English.
+      status.textContent = i18nText('directory.found',
+        '{n}' + (shown === 1 ? ' doctor found' : ' doctors found'))
+        .replace('{n}', shown);
     } else {
       status.textContent = '';
     }

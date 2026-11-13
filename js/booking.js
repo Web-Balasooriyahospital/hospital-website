@@ -20,35 +20,59 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', handleSubmit);
 });
 
+// Both selects are rebuilt rather than appended to, so that a language
+// change can simply call these again. Keeping the chosen value across the
+// rebuild matters: changing language should not silently clear a department
+// the patient already picked.
 function populateDepartments() {
   const select = document.getElementById('booking-department');
+  const chosen = select.value;
+  select.textContent = '';
+  select.appendChild(noPreferenceOption());
   DEPARTMENTS.forEach((dept) => {
     const opt = document.createElement('option');
     opt.value = dept.id;
-    opt.textContent = dept.name;
+    opt.textContent = departmentNameFor(dept.id, dept.name);
     select.appendChild(opt);
   });
+  select.value = chosen;
+}
+
+function noPreferenceOption() {
+  const none = document.createElement('option');
+  none.value = '';
+  none.textContent = i18nText('booking.noPreference', 'No preference');
+  return none;
 }
 
 // Narrow the doctor list to the chosen department so the two fields can't
 // disagree (e.g. Cardiology + a dental surgeon).
 function populateDoctors(departmentId) {
   const select = document.getElementById('booking-doctor');
-  select.innerHTML = '';
-
-  const none = document.createElement('option');
-  none.value = '';
-  none.textContent = 'No preference';
-  select.appendChild(none);
+  const chosen = select.value;
+  select.textContent = '';
+  select.appendChild(noPreferenceOption());
 
   const list = departmentId ? doctorsInDepartment(departmentId) : DOCTORS;
   list.forEach((doc) => {
     const opt = document.createElement('option');
     opt.value = doc.id;
-    opt.textContent = `${doc.name} — ${doc.specialty}`;
+    // The name stays as it is - a consultant's name is not translated - but
+    // the specialty beside it is.
+    opt.textContent = `${doc.name} — ${specialtyFor(doc.specialty)}`;
     select.appendChild(opt);
   });
+  select.value = chosen;
 }
+
+// The form is built by script, so none of it is reached by the markup-based
+// translation. Rebuild both selects when the language changes.
+document.addEventListener('languagechange', () => {
+  const dept = document.getElementById('booking-department');
+  if (!dept) return;
+  populateDepartments();
+  populateDoctors(dept.value);
+});
 
 // A past appointment date is always a mistake; block it in the picker.
 function restrictDateToFuture() {
@@ -65,7 +89,8 @@ function handleSubmit(e) {
   const date = document.getElementById('booking-date').value;
 
   if (!name || !phone || !date) {
-    status.textContent = 'Please fill in your name, phone number, and preferred date.';
+    status.textContent = i18nText('booking.missingFields',
+      'Please fill in your name, phone number, and preferred date.');
     status.className = 'form-status is-error';
     return;
   }

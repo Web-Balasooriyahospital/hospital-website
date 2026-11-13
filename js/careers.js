@@ -22,9 +22,8 @@ function vacancyCard(v) {
   if (!v.open) {
     const closed = document.createElement('p');
     closed.className = 'vacancy-closed';
-    closed.textContent = document.documentElement.lang === 'si'
-      ? 'මෙම තනතුර දැන් වසා ඇත.'
-      : 'This position is now closed.';
+    closed.textContent = i18nText('careers.closedShort',
+      'This position is now closed.');
     card.appendChild(closed);
   }
   return card;
@@ -40,9 +39,8 @@ function renderVacancies() {
   if (!open.length) {
     // An empty careers page should say so rather than looking broken.
     const p = document.createElement('p');
-    p.textContent = document.documentElement.lang === 'si'
-      ? 'මේ වන විට විවෘත තනතුරු නොමැත. කරුණාකර නැවත පරීක්ෂා කරන්න.'
-      : 'There are no open positions at the moment. Please check back.';
+    p.textContent = i18nText('careers.noOpenings',
+      'There are no open positions at the moment. Please check back.');
     wrap.appendChild(p);
     return;
   }

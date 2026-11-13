@@ -85,9 +85,15 @@ function vacancyById(id) {
   return VACANCIES.find((v) => v.id === id) || null;
 }
 
+// CMS records carry a translated twin per field, named by language:
+// titleSi, titleTa, and so on. Picking the suffix from the current language
+// means a new language needs no change here - only new fields in the CMS.
+// A missing twin falls back to the English field, which is always present.
 function vacancyField(record, field) {
-  const si = document.documentElement.lang === 'si';
-  return (si && record[field + 'Si']) ? record[field + 'Si'] : record[field];
+  const lang = document.documentElement.lang || 'en';
+  if (lang === 'en') return record[field];
+  const suffix = lang.charAt(0).toUpperCase() + lang.slice(1);
+  return record[field + suffix] || record[field];
 }
 
 // Exposed on window so the content loader can swap in the CMS copy.

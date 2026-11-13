@@ -71,7 +71,7 @@ function renderFilters() {
     return b;
   };
 
-  bar.appendChild(make(document.documentElement.lang === 'si' ? 'සියල්ල' : 'All', 'all'));
+  bar.appendChild(make(i18nText('news.filterAll', 'All'), 'all'));
   categoryFilter().forEach((c) => {
     const rec = NEWS.find((n) => n.category === c);
     bar.appendChild(make(newsField(rec, 'category'), c));
