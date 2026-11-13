@@ -46,16 +46,17 @@
 
   <section class="section">
     <p class="urgent-note">
-      <strong data-i18n="booking.notEmergency">This form is not for emergencies.</strong> If you need urgent
-      medical help, call the Emergency Treatment Unit on
-      <a href="tel:+94322265200">032-226-5200</a> or the ambulance line on
-      <a href="tel:+94322266266">032-226-6266</a>. Do not wait for a reply to
-      this form.
+      <strong data-i18n="booking.notEmergency">This form is not for emergencies.</strong>
+      <span data-i18n="booking.emergencyText">If you need urgent medical help, call the Emergency
+      Treatment Unit or the ambulance line. Do not wait for a reply to this form.</span>
+      <br>
+      ETU <a href="tel:+94322265200">032-226-5200</a> &middot;
+      Ambulance <a href="tel:+94322266266">032-226-6266</a>
     </p>
 
-    <p>Send us your details and our reception team will call you back to
-      confirm a time. You can also book directly by phone on
-      <a href="tel:+94322266266">032-226-6266</a>.</p>
+    <p><span data-i18n="booking.intro">Send us your details and our reception team will call
+      you back to confirm a time.</span> <span data-i18n="booking.byPhone">You can also book
+      directly by phone on</span> <a href="tel:+94322266266">032-226-6266</a>.</p>
 
     <form class="contact-form" id="booking-form" novalidate>
       <div>
@@ -68,7 +69,8 @@
                inputmode="tel" placeholder="07X XXX XXXX">
       </div>
       <div>
-        <label for="patient-email">Email <span class="label-optional">(optional)</span></label>
+        <label for="patient-email"><span data-i18n="booking.emailLabel">Email</span>
+          <span class="label-optional" data-i18n="booking.optional">(optional)</span></label>
         <input type="email" id="patient-email" name="patient-email" autocomplete="email">
       </div>
       <div>
@@ -78,7 +80,8 @@
         </select>
       </div>
       <div>
-        <label for="booking-doctor">Preferred Doctor <span class="label-optional">(optional)</span></label>
+        <label for="booking-doctor"><span data-i18n="booking.doctor">Preferred Doctor</span>
+          <span class="label-optional" data-i18n="booking.optional">(optional)</span></label>
         <select id="booking-doctor" name="booking-doctor">
           <option value="">No preference</option>
         </select>
@@ -88,7 +91,8 @@
         <input type="date" id="booking-date" name="booking-date" required>
       </div>
       <div>
-        <label for="booking-notes">Reason for Visit <span class="label-optional">(optional)</span></label>
+        <label for="booking-notes"><span data-i18n="booking.reason">Reason for Visit</span>
+          <span class="label-optional" data-i18n="booking.optional">(optional)</span></label>
         <textarea id="booking-notes" name="booking-notes" rows="4"></textarea>
       </div>
       <button type="submit" class="cta" data-i18n="booking.submit">Send Request</button>
