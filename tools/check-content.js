@@ -31,17 +31,19 @@ var SCHEMAS = {
   news: {
     file: 'content/news.json',
     required: ['id', 'title', 'date', 'dateNote', 'category', 'summary'],
-    optional: ['titleSi', 'categorySi', 'summarySi', 'body', 'bodySi'],
-    lists: ['body', 'bodySi'],
+    optional: ['titleSi', 'titleTa', 'categorySi', 'categoryTa',
+               'summarySi', 'summaryTa', 'body', 'bodySi', 'bodyTa'],
+    lists: ['body', 'bodySi', 'bodyTa'],
     dates: ['date'],
     categories: ['Award', 'Accreditation', 'Service', 'Announcement', 'Event']
   },
   vacancies: {
     file: 'content/vacancies.json',
     required: ['id', 'title', 'department', 'type', 'posted', 'summary'],
-    optional: ['titleSi', 'departmentSi', 'typeSi', 'summarySi', 'open',
-               'requirements', 'requirementsSi'],
-    lists: ['requirements', 'requirementsSi'],
+    optional: ['titleSi', 'titleTa', 'departmentSi', 'departmentTa',
+               'typeSi', 'typeTa', 'summarySi', 'summaryTa', 'open',
+               'requirements', 'requirementsSi', 'requirementsTa'],
+    lists: ['requirements', 'requirementsSi', 'requirementsTa'],
     dates: ['posted'],
     booleans: ['open']
   }
@@ -153,18 +155,23 @@ function checkPayload(schema, payload) {
                + 'filters on (' + schema.categories.join(', ') + ')');
     }
 
-    // Missing Sinhala is expected and safe — the page shows English. Worth
-    // counting so the translation backlog is visible, never worth failing on.
-    var missingSi = schema.optional.filter(function (f) {
-      if (f.slice(-2) !== 'Si') return false;
-      var v = item[f];
-      return v === undefined || v === null || v === ''
-             || (Array.isArray(v) && !v.length);
+    // A missing translation is expected and safe — the page shows English.
+    // Worth counting so the backlog is visible, never worth failing on.
+    // Twins are named by language code (titleSi, titleTa), so this finds
+    // them by suffix rather than naming each language.
+    var LANGS = { Si: 'Sinhala', Ta: 'Tamil' };
+    Object.keys(LANGS).forEach(function (suffix) {
+      var gaps = schema.optional.filter(function (f) {
+        if (f.slice(-2) !== suffix) return false;
+        var v = item[f];
+        return v === undefined || v === null || v === ''
+               || (Array.isArray(v) && !v.length);
+      });
+      if (gaps.length) {
+        notes.push(at + ': no ' + LANGS[suffix] + ' yet for ' + gaps.join(', ')
+                   + ' — falls back to English');
+      }
     });
-    if (missingSi.length) {
-      notes.push(at + ': no Sinhala yet for ' + missingSi.join(', ')
-                 + ' — falls back to English');
-    }
   });
 
   return { problems: problems, notes: notes, count: payload.items.length };

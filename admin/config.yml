@@ -37,10 +37,15 @@ publish_mode: editorial_workflow
 media_folder: "images/uploads"
 public_folder: "/hospital-website/images/uploads"
 
-# The site is bilingual, so every editable text field has a Sinhala twin.
-# Sinhala fields are optional throughout: a missing translation falls back
-# to English on the page, which is safe, whereas forcing a translator to
-# fill a box to save a record produces worse Sinhala than leaving it blank.
+# The site runs in three languages, so every editable text field has a
+# Sinhala and a Tamil twin. They are optional throughout: a missing
+# translation falls back to English on the page, which is safe, whereas
+# forcing a translator to fill a box to save a record produces a worse
+# translation than leaving it blank.
+#
+# The twin field names matter. The site picks them by language code -
+# titleSi for Sinhala, titleTa for Tamil - so a fourth language would need
+# new fields here and nothing else.
 collections:
   - name: "content"
     label: "Website content"
@@ -58,14 +63,18 @@ collections:
               - { name: "id",         label: "Slug", widget: "string", hint: "Short web-address name, lowercase with hyphens: new-dental-unit. Do not change it once published - existing links would break." }
               - { name: "title",      label: "Title (English)", widget: "string", hint: "Keep under about 70 characters so it does not wrap awkwardly on a phone." }
               - { name: "titleSi",    label: "Title (Sinhala)", widget: "string", required: false, hint: "Optional. Leave blank and the site shows the English - that is safe." }
+              - { name: "titleTa",    label: "Title (Tamil)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "date",       label: "Date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The real date. Used for sorting, not shown on the card." }
               - { name: "dateNote",   label: "Date shown", widget: "string", hint: "What visitors see, typed exactly as you write it: 2017, Ongoing, March 2026. Use this where the exact day is not known." }
               - { name: "category",   label: "Category (English)", widget: "select", options: ["Award", "Accreditation", "Service", "Announcement", "Event"], hint: "Drives the filter buttons on the news page." }
               - { name: "categorySi", label: "Category (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
+              - { name: "categoryTa", label: "Category (Tamil)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "summary",    label: "Summary (English)", widget: "text", hint: "Two or three sentences. Shown on the news listing and in search results, so it has to make sense on its own." }
               - { name: "summarySi",  label: "Summary (Sinhala)", widget: "text", required: false, hint: "Optional - falls back to English." }
+              - { name: "summaryTa",  label: "Summary (Tamil)", widget: "text", required: false, hint: "Optional - falls back to English." }
               - { name: "body",       label: "Body (English)", widget: "list", hint: "One box per paragraph. Press Add Paragraph rather than Enter twice, or the text runs together on the page.", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
               - { name: "bodySi",     label: "Body (Sinhala)", widget: "list", required: false, hint: "Optional - falls back to the English body.", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
+              - { name: "bodyTa",     label: "Body (Tamil)", widget: "list", required: false, hint: "Optional - falls back to the English body.", field: { name: "paragraph", label: "Paragraph", widget: "text" } }
 
       - name: "vacancies"
         label: "Vacancies"
@@ -80,13 +89,18 @@ collections:
               - { name: "id",             label: "Slug", widget: "string", hint: "Short web-address name, lowercase with hyphens: staff-nurse-theatre. Do not change it once published." }
               - { name: "title",          label: "Job title (English)", widget: "string" }
               - { name: "titleSi",        label: "Job title (Sinhala)", widget: "string", required: false, hint: "Optional. Leave blank and the site shows the English." }
+              - { name: "titleTa",        label: "Job title (Tamil)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "department",     label: "Department (English)", widget: "string", hint: "Write it as staff would say it, e.g. Operation Theatre." }
               - { name: "departmentSi",   label: "Department (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
+              - { name: "departmentTa",   label: "Department (Tamil)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "type",           label: "Type (English)", widget: "string", hint: "e.g. Full time, shift work" }
               - { name: "typeSi",         label: "Type (Sinhala)", widget: "string", required: false, hint: "Optional - falls back to English." }
+              - { name: "typeTa",         label: "Type (Tamil)", widget: "string", required: false, hint: "Optional - falls back to English." }
               - { name: "posted",         label: "Posted", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, hint: "The date the role was advertised." }
               - { name: "open",           label: "Still open", widget: "boolean", default: true, hint: "Switch this off when the role is filled. Do not delete the entry - older links would break." }
               - { name: "summary",        label: "Summary (English)", widget: "text", hint: "Two or three sentences describing the role. Shown on the careers listing." }
               - { name: "summarySi",      label: "Summary (Sinhala)", widget: "text", required: false, hint: "Optional - falls back to English." }
+              - { name: "summaryTa",      label: "Summary (Tamil)", widget: "text", required: false, hint: "Optional - falls back to English." }
               - { name: "requirements",   label: "Requirements (English)", widget: "list", hint: "One box per requirement. Press Add Requirement for each.", field: { name: "item", label: "Requirement", widget: "string" } }
               - { name: "requirementsSi", label: "Requirements (Sinhala)", widget: "list", required: false, hint: "Optional - falls back to the English list.", field: { name: "item", label: "Requirement", widget: "string" } }
+              - { name: "requirementsTa", label: "Requirements (Tamil)", widget: "list", required: false, hint: "Optional - falls back to the English list.", field: { name: "item", label: "Requirement", widget: "string" } }
