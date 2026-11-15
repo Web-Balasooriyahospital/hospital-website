@@ -1,6 +1,7 @@
 # Tamil Content Still Outstanding
 
-**Week 19.** Tamil was added to the site on 6 November. The interface is
+**Week 19, updated at the Week 20 wrap-up on 15 November.** Tamil was
+added to the site on 6 November. The interface is
 translated — navigation, page headings, form labels, buttons, the emergency
 bar. The descriptive copy below is not, and needs to come from the hospital.
 
@@ -25,8 +26,8 @@ site is affected.
 The **Key** column is how the website finds each string. Please keep it
 alongside the text; it is meaningless to a reader but essential to me.
 
-Counts come from `npm run check:i18n`: Tamil covers 87 of the 117 strings
-the site uses (74%). These are the remaining 30.
+Counts come from `npm run check:i18n`: Tamil covers 103 of the 134 strings
+the site uses (77%). These are the remaining 31.
 
 | # | Key | Page | English | Tamil |
 |---|---|---|---|---|
@@ -51,15 +52,16 @@ the site uses (74%). These are the remaining 30.
 | 19 | `home.specialistText` | index.html | Consultants across medicine, surgery, OB/GYN, paediatrics, and more. |  |
 | 20 | `home.wayamba` | index.html | Wayamba Health Excellence 2015 |  |
 | 21 | `home.wayambaText` | index.html | Recognised as Best Private Hospital in the North Western Province. |  |
-| 22 | `news.note` | news.html | The hospital does not currently publish a dated news feed, so this section carries confirmed award and accreditation history. New announcements will appear here as they are issued. |  |
-| 23 | `svc.ambulanceText` | services.html | 24/7 ambulance service — call 032-226-6266. |  |
-| 24 | `svc.etuText` | services.html | 24/7 emergency department staffed with experienced medical teams. |  |
-| 25 | `svc.labText` | services.html | On-site diagnostics, member of the Randox International Quality Assessment Scheme (UK). |  |
-| 26 | `svc.pharmacyText` | services.html | 24-hour service with retail, wholesale, and OPD sections. |  |
-| 27 | `svc.physioText` | services.html | Recovery and rehabilitation care with a dedicated physiotherapist. |  |
-| 28 | `svc.specialistText` | services.html | 28 consultant specialists across physician, surgical, and diagnostic care. |  |
-| 29 | `svc.theatreText` | services.html | Surgical procedures across general and specialist disciplines. |  |
-| 30 | `svc.ultrasoundText` | services.html | Diagnostic imaging services on site. |  |
+| 22 | `ins.billingText` | insurance.html | Patients can settle bills directly at the billing counter by cash, card, or through their insurance provider where accepted. Itemized bills are provided on request, and our billing team can help estimate costs before a scheduled procedure. |  |
+| 23 | `news.note` | news.html | The hospital does not currently publish a dated news feed, so this section carries confirmed award and accreditation history. New announcements will appear here as they are issued. |  |
+| 24 | `svc.ambulanceText` | services.html | 24/7 ambulance service — call 032-226-6266. |  |
+| 25 | `svc.etuText` | services.html | 24/7 emergency department staffed with experienced medical teams. |  |
+| 26 | `svc.labText` | services.html | On-site diagnostics, member of the Randox International Quality Assessment Scheme (UK). |  |
+| 27 | `svc.pharmacyText` | services.html | 24-hour service with retail, wholesale, and OPD sections. |  |
+| 28 | `svc.physioText` | services.html | Recovery and rehabilitation care with a dedicated physiotherapist. |  |
+| 29 | `svc.specialistText` | services.html | 28 consultant specialists across physician, surgical, and diagnostic care. |  |
+| 30 | `svc.theatreText` | services.html | Surgical procedures across general and specialist disciplines. |  |
+| 31 | `svc.ultrasoundText` | services.html | Diagnostic imaging services on site. |  |
 
 ## Priority, if the whole list is too much at once
 
@@ -77,12 +79,15 @@ about a 2017 award.
 
 ## Also outstanding, and not in this table
 
-- **Department and specialty names in Tamil.** These live in a separate file
-  (`js/data-ta.js`, Week 20) because they are clinical terms, not marketing
-  copy. A wrong department name sends a patient to the wrong floor, so these
-  need a Tamil-speaking clinician rather than a translator.
-- **News and vacancy content.** These are edited through the CMS, which has
-  Sinhala fields but no Tamil ones yet. Adding them is a config change —
-  worth doing once there is someone to fill them in.
+- **Department and specialty names in Tamil.** Written on 13 November into
+  `js/data-ta.js` — 20 departments and 22 specialties. They are live on the
+  site now. Because they are clinical terms rather than marketing copy, a
+  wrong one sends a patient to the wrong floor, so **these need checking by
+  a Tamil-speaking clinician before the language is announced to patients**.
+  This is the most urgent review item on this page.
+- **News and vacancy content.** The CMS gained Tamil fields on 14 November,
+  so every news item and vacancy now has a Tamil box beside the Sinhala one.
+  They are all empty. `npm run check:content` lists which, and the fields are
+  optional, so nothing breaks while they stay blank.
 - **Review of the Tamil already written.** The 87 strings that exist were
   written by a developer using standard vocabulary. They need checking too.
