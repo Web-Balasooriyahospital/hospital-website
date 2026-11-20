@@ -1027,16 +1027,32 @@ html {
    the edges of the photograph visible. */
 .hero { position: relative; overflow: hidden; }
 
+/* The overlay is what makes white text readable over the photograph, so its
+   opacity is a contrast decision rather than a styling one.
+
+   Week 21 measured it instead of eyeballing it: the hero photo was sampled,
+   this gradient applied to it in a canvas, and the contrast against white
+   computed per pixel across the bands where text actually sits. The old
+   values bottomed out at 2.66:1 behind the headline, against the 3:1 that
+   large text requires, and 3.56:1 behind the outline button, against 4.5:1.
+   The mean was fine - 7.4:1 - which is why nothing looked wrong. It fails
+   only where a bright patch of the photograph meets the weakest part of the
+   gradient, near the top.
+
+   These values measure 4.42:1 behind the headline and 4.99:1 behind the
+   buttons on the current photo. If the photograph is ever replaced, measure
+   again: this gradient is tuned to that image, and a brighter one would put
+   the headline back under the line. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(8, 40, 72, 0.25) 0%,
-    rgba(8, 40, 72, 0.62) 45%,
-    rgba(8, 40, 72, 0.72) 70%,
-    rgba(8, 40, 72, 0.45) 100%
+    rgba(8, 40, 72, 0.52) 0%,
+    rgba(8, 40, 72, 0.70) 45%,
+    rgba(8, 40, 72, 0.76) 70%,
+    rgba(8, 40, 72, 0.60) 100%
   );
   pointer-events: none;
 }
