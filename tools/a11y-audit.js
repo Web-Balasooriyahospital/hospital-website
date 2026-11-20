@@ -91,16 +91,44 @@
   // banners are white on solid brand blue at 6.6:1 and were never in any
   // trouble. A checker that reports failures which are not real gets
   // ignored, including on the two that were real.
+  //
+  // Semi-transparent backgrounds are composited over whatever is behind
+  // them rather than discarded. Discarding them produced a second false
+  // failure: the language buttons animate their background over 0.2s, and
+  // an audit that ran mid-transition saw 89% opacity, threw it away, read
+  // the white page behind it and reported 1.15:1 on a button that is
+  // actually white on brand blue at 6.6:1.
   function effectiveBackground(el) {
+    var layers = [];
     var node = el;
     while (node && node !== document.documentElement) {
       var cs = getComputedStyle(node);
       if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
       var bg = parseColour(cs.backgroundColor);
-      if (bg && bg.a > 0.95) return bg;
+      if (bg && bg.a > 0) {
+        if (bg.a >= 0.999) {
+          return composite(layers, bg);
+        }
+        layers.push(bg);
+      }
       node = node.parentElement;
     }
-    return { r: 255, g: 255, b: 255, a: 1 };
+    return composite(layers, { r: 255, g: 255, b: 255, a: 1 });
+  }
+
+  // Paint the collected translucent layers back down onto the opaque one.
+  function composite(layers, base) {
+    var out = base;
+    for (var i = layers.length - 1; i >= 0; i--) {
+      var top = layers[i];
+      out = {
+        r: top.r * top.a + out.r * (1 - top.a),
+        g: top.g * top.a + out.g * (1 - top.a),
+        b: top.b * top.a + out.b * (1 - top.a),
+        a: 1
+      };
+    }
+    return out;
   }
 
   function visible(el) {
@@ -194,9 +222,23 @@
       add('warn', 'landmark-main', 'no <main> — "skip to content" has nothing to target');
     }
 
-    // 9. a skip link, and whether it goes anywhere
+    // 9. a skip link, and whether it goes anywhere.
+    //
+    // Found by class and position, not by looking for the word "skip" in
+    // its text. The first version matched on the English, so on a page
+    // showing Sinhala or Tamil it reported a missing skip link on all
+    // fourteen pages — a checker that only works in one language is no use
+    // on a site that exists in three.
     var first = document.querySelector('a[href^="#"]');
-    var skip = first && /skip/i.test(text(first)) ? first : null;
+    var skip = null;
+    if (first && (first.classList.contains('skip-link')
+                  || first.compareDocumentPosition(document.body.firstElementChild)
+                     === 0 || document.body.contains(first))) {
+      // It must be an in-page link that lands on something, reached before
+      // the navigation.
+      var beforeNav = !first.closest('nav, header');
+      if (beforeNav) skip = first;
+    }
     if (!skip) {
       add('warn', 'skip-link',
           'no skip link — a keyboard user tabs the whole nav on every page');
