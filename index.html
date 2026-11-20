@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- First thing a keyboard user reaches. Without it they tab through the
+       emergency bar, the logo, three language buttons and ten navigation
+       links before reaching the page content - on every single page. -->
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">Skip to content</a>
   <!-- Intro video popup: plays once per visit, closes automatically after 10s -->
   <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true"
        aria-label="Welcome to Balasooriya Hospital" hidden>
@@ -52,6 +56,8 @@
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <section class="hero" style="background-image: linear-gradient(rgba(11,94,168,0.55), rgba(11,94,168,0.55)), url('images/hero-home1.jpg'); background-size: cover; background-position: center; color: #fff;">
     <h1 style="color: #fff;" data-i18n="home.heroTitle">The Most Reliable Private Healthcare Organization in Sri Lanka</h1>
@@ -177,6 +183,8 @@
     <p><strong data-i18n="home.email">Email:</strong> <a href="mailto:info@balasooriyahospital.lk">info@balasooriyahospital.lk</a></p>
     <p><a href="contact.html" data-i18n="home.fullContact">Full contact details and department lines →</a></p>
   </section>
+
+  </main>
 
   <footer class="site-footer">
     <p data-i18n="common.footer">&copy; 2026 Balasooriya Pvt Hospital. All rights reserved.</p>

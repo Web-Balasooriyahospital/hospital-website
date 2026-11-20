@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- First thing a keyboard user reaches. Without it they tab through the
+       emergency bar, the logo, three language buttons and ten navigation
+       links before reaching the page content - on every single page. -->
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">Skip to content</a>
   <div class="emergency-bar">
     <span><strong data-i18n="bar.open">Open 24 hours, 365 days</strong></span>
     <span><span data-i18n="bar.emergency">Emergency (ETU):</span> <a href="tel:+94322265200">032-226-5200</a></span>
@@ -40,6 +44,8 @@
     </nav>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <div class="page-banner">
     <h1 data-i18n="page.careers">Careers</h1>
   </div>
@@ -58,6 +64,8 @@
     <p><strong data-i18n="careers.email">Email:</strong>
       <a href="mailto:info@balasooriyahospital.lk">info@balasooriyahospital.lk</a></p>
   </section>
+
+  </main>
 
   <footer class="site-footer">
     <p data-i18n="common.footer">&copy; 2026 Balasooriya Pvt Hospital. All rights reserved.</p>

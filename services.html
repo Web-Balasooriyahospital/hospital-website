@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- First thing a keyboard user reaches. Without it they tab through the
+       emergency bar, the logo, three language buttons and ten navigation
+       links before reaching the page content - on every single page. -->
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">Skip to content</a>
   <div class="emergency-bar">
     <span><strong data-i18n="bar.open">Open 24 hours, 365 days</strong></span>
     <span><span data-i18n="bar.emergency">Emergency (ETU):</span> <a href="tel:+94322265200">032-226-5200</a></span>
@@ -40,6 +44,8 @@
     </nav>
   </header>
 
+  <main id="main" tabindex="-1">
+
   <div class="page-banner">
     <h1 data-i18n="page.services">Our Services</h1>
   </div>
@@ -47,41 +53,43 @@
   <section class="section">
     <div class="cards">
       <div class="card">
-        <h3 data-i18n="svc.etu">Emergency Treatment Unit</h3>
+        <h2 data-i18n="svc.etu">Emergency Treatment Unit</h2>
         <p data-i18n="svc.etuText">24/7 emergency department staffed with experienced medical teams.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.specialist">Specialist Consultation</h3>
+        <h2 data-i18n="svc.specialist">Specialist Consultation</h2>
         <p data-i18n="svc.specialistText">28 consultant specialists across physician, surgical, and diagnostic care.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.lab">Laboratory</h3>
+        <h2 data-i18n="svc.lab">Laboratory</h2>
         <p data-i18n="svc.labText">On-site diagnostics, member of the Randox International Quality Assessment Scheme (UK).</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.pharmacy">Pharmacy</h3>
+        <h2 data-i18n="svc.pharmacy">Pharmacy</h2>
         <p data-i18n="svc.pharmacyText">24-hour service with retail, wholesale, and OPD sections.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.theatre">Operation Theater</h3>
+        <h2 data-i18n="svc.theatre">Operation Theater</h2>
         <p data-i18n="svc.theatreText">Surgical procedures across general and specialist disciplines.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.physio">Physiotherapy &amp; Rehabilitation</h3>
+        <h2 data-i18n="svc.physio">Physiotherapy &amp; Rehabilitation</h2>
         <p data-i18n="svc.physioText">Recovery and rehabilitation care with a dedicated physiotherapist.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.ultrasound">Ultrasound Scanning (2D/3D/4D)</h3>
+        <h2 data-i18n="svc.ultrasound">Ultrasound Scanning (2D/3D/4D)</h2>
         <p data-i18n="svc.ultrasoundText">Diagnostic imaging services on site.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="svc.ambulance">Ambulance</h3>
+        <h2 data-i18n="svc.ambulance">Ambulance</h2>
         <p data-i18n="svc.ambulanceText">24/7 ambulance service — call 032-226-6266.</p>
       </div>
     </div>
     <p style="margin-top:1.5rem;">See the full list of services and clinics on the
       <a href="departments.html" data-i18n="nav.departments">Departments</a> page.</p>
   </section>
+
+  </main>
 
   <footer class="site-footer">
     <p data-i18n="common.footer">&copy; 2026 Balasooriya Pvt Hospital. All rights reserved.</p>

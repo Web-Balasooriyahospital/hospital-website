@@ -22,7 +22,9 @@ function articleCard(record) {
   meta.className = 'news-meta';
   meta.textContent = `${newsField(record, 'category')} · ${record.dateNote}`;
 
-  const h3 = document.createElement('h3');
+  // h2, not h3: news.html has no grouping heading between the page title
+  // and these cards, so jumping to h3 skips a level for a screen reader.
+  const h3 = document.createElement('h2');
   const link = document.createElement('a');
   link.href = `article.html?id=${encodeURIComponent(record.id)}`;
   link.textContent = newsField(record, 'title');
