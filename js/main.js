@@ -138,6 +138,17 @@ function initIntroVideo() {
   sessionStorage.setItem('introSeen', 'yes');
   document.body.style.overflow = 'hidden';
 
+  // The overlay says aria-modal="true", which tells a screen reader that
+  // everything outside it does not exist for now. Until the Week 21 pass
+  // that was the only thing it did: focus stayed wherever it was, on a page
+  // the screen reader had just been told to ignore, and Tab walked straight
+  // out of the dialog into that hidden content.
+  //
+  // So: remember where focus was, move it into the dialog, keep Tab inside
+  // while the dialog is up, and hand focus back on close.
+  const previouslyFocused = document.activeElement;
+  soundBtn.focus();
+
   const play = video.play();
   if (play && typeof play.catch === 'function') {
     // If the browser refuses even muted autoplay, the controls still let the
@@ -159,10 +170,50 @@ function initIntroVideo() {
       document.body.style.overflow = '';
     }, 600);
     document.removeEventListener('keydown', onKeydown);
+    // Put focus back where the visitor left it, rather than dropping it at
+    // the top of the document.
+    if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+      previouslyFocused.focus();
+    }
+  }
+
+  // Everything that can hold focus inside the dialog. Recomputed on each
+  // Tab rather than cached, because the video gains native controls if
+  // autoplay is refused.
+  function focusableInOverlay() {
+    return Array.prototype.filter.call(
+      overlay.querySelectorAll('a[href], button, video[controls], [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.hidden && el.offsetParent !== null; }
+    );
   }
 
   function onKeydown(e) {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') {
+      close();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+
+    var items = focusableInOverlay();
+    if (!items.length) {
+      // Nothing to land on; keep focus in the dialog rather than letting it
+      // escape into content the screen reader has been told to ignore.
+      e.preventDefault();
+      return;
+    }
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!overlay.contains(document.activeElement)) {
+      // Focus had already drifted outside; bring it back.
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   countdownId = setInterval(() => {
