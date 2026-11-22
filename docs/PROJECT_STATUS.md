@@ -1,6 +1,6 @@
 # Project Status — All Three Systems
 
-Last updated: Sunday, 1 November 2026 (Week 18 wrap-up)
+Last updated: Sunday, 22 November 2026 (Week 21 wrap-up)
 
 Previous version was written on 23 August and had gone stale in a way worth
 recording: it described the Patient Management System and the Inventory
@@ -44,6 +44,9 @@ back roughly four weeks later in Phase A.
 | 16 | CMS integration: Decap config, editor page, roles and permissions |
 | 17 | Content migrated into `content/*.json`, with a loader and a fallback |
 | 18 | CMS staff training: guide, quick reference, in-editor field hints, content validator |
+| 19 | Multi-language infrastructure: engine rewritten as a language registry, **Tamil added** |
+| 20 | Multi-language content site-wide: Tamil clinical terms, CMS Tamil fields, 15 Sinhala translations that had never displayed |
+| 21 | **First accessibility pass** — skip links, landmarks, tap targets, contrast, focus trapping |
 
 **Week 18 did not fully close.** The training *materials* are written and
 the editor now explains itself as staff type. The training *session* cannot
@@ -52,7 +55,19 @@ is not registered, so there is no one to train and the sign-in button does
 nothing. Both are hospital-side. Detail in
 [CMS_ROLES.md](CMS_ROLES.md).
 
-**Correction to the note above about being ahead on language.** That claim
+**The language position as of Week 21.** The site is now English, Sinhala
+and Tamil. Sinhala covers every string the site uses; Tamil covers the
+interface but not the hospital's descriptive copy, which has to come from
+the hospital — 31 strings, listed with their English source in
+[TAMIL_CONTENT_OUTSTANDING.md](TAMIL_CONTENT_OUTSTANDING.md).
+
+**The most urgent outstanding item on the website is the clinical review of
+the Sinhala and Tamil department names.** Both sets were written by a
+developer using standard medical vocabulary and are live now. A wrong
+department name sends a patient to the wrong floor. The Sinhala has been
+waiting for review since Week 10; Tamil since Week 20.
+
+**Earlier correction, kept for the record.** That claim
 needs qualifying. The site is English and Sinhala on every page, which is
 genuinely ahead of the Week 19–20 slot in the project file. But the engine
 behind it handles exactly two languages — one dictionary and a boolean —
@@ -122,7 +137,9 @@ None of these is development work. Each is a question for the hospital.
 | Unit cost for stock items | Finance | Four pieces of inventory groundwork |
 | Fixed appointment slots, or keep arrival order | Clinical / scheduling | The entire booking and app direction |
 | Who gets CMS write access, and the OAuth app | Admin office / IT | The Week 18 training session, which cannot be booked without both |
-| Tamil copy for the site | Admin office | Week 20 |
+| Tamil copy for the site | Admin office | 31 strings; the site falls back to English meanwhile |
+| **Clinical review of Sinhala and Tamil department names** | Clinical staff | Live, developer-written, in two languages now |
+| A clinical review meeting on the Patient System | Clinical / management | Five pieces of groundwork; see the Week 21 pack |
 
 The Sinhala review is the one worth pushing. It is twenty minutes of a
 Sinhala-speaking clinician's time, the content is already live, and the
