@@ -1,0 +1,132 @@
+# UI Refresh
+
+A visual refresh of the public site. Markup and behaviour are almost
+untouched; nearly all of it is stylesheet.
+
+## Where the ideas came from
+
+Three Sri Lankan private hospital sites were looked at for direction —
+Nawaloka, Durdans, and Kings Hospital Colombo. **Nothing was copied.** No
+code, no assets, no colours taken from any of them. What they have in
+common is the useful part, and all three do the same four things:
+
+| Pattern | What we took from it |
+|---|---|
+| A dark utility strip at the very top | Our emergency bar keeps its place, restyled |
+| A prominent, permanently visible emergency control | Numbers raised onto pill surfaces |
+| A cinematic hero with heavy white type over a photograph | Already had one; refined it |
+| Floating quick-action buttons on the right edge | New: ETU, ambulance, book |
+
+Kings uses Poppins at weight 900 and a lime/yellow palette; Durdans is
+teal; Nawaloka is red-on-dark with orange CTAs. We stayed on the hospital's
+own blue, because it is on the signage and the logo, and added a cyan
+accent rather than adopting anyone else's colour.
+
+## What changed
+
+**Tokens.** A cyan accent (`--color-accent`), a deep navy (`--color-ink`),
+glass surface values, and a glow shadow. The brand blue is untouched.
+
+**Emergency strip.** Still full width, still red — a red pill on a neutral
+bar is the more fashionable choice and is what the larger hospitals do, but
+on this site that bar is the most important thing on the page and full-width
+red is simply more visible. The numbers now sit on their own translucent
+pills so they read as controls.
+
+**Header.** Sticky, navy-to-blue gradient, frosted. Compacts slightly once
+the page scrolls; it never hides, because a nav that disappears on scroll
+is one an anxious visitor has to hunt for.
+
+**Hero.** The photograph and its measured overlay are unchanged. Added on
+top: a cyan glow and a navy vignette that only ever darken, so the 4.42:1
+measured in Week 21 stays a floor. A cyan hairline sits above the headline.
+
+**Buttons, cards, tiles.** Pills with a gradient and a hover glow. Cards
+lift on hover and reveal an accent hairline along the top edge rather than
+changing colour, which is hard to read mid-transition.
+
+**Key facts strip.** Now navy with glass tiles and gradient numerals, with
+`tabular-nums` so a row of figures lines up.
+
+**Footer.** Navy with a cyan top edge.
+
+**Floating quick actions.** New markup, on all 14 pages: ETU, ambulance,
+book. Plain links, written into the page — nothing between those numbers
+and the screen that can fail, the same rule the emergency bar follows. On a
+phone they collapse to circles, which is why each carries a translated
+`aria-label`: a hidden label is removed from the accessibility tree.
+
+**Tamil webfont.** Noto Sans Tamil is now actually loaded. It was in the
+font stack from Week 19 but was never in the Google Fonts link, so Tamil
+had been relying on whatever the device happened to have.
+
+## Two bugs this found
+
+**The navigation breakpoint was wrong, and had been for months.** The menu
+button only appeared below 700px, but the desktop nav needs 784px in
+English, 956px in Sinhala and 1033px in Tamil before the logo and language
+switch are added. Every width from 701px to about 1100px — tablets, small
+laptops, a half-screen window — got a horizontal scrollbar with the
+right-hand nav items pushed off screen. The breakpoint is now 1100px.
+
+This predates the refresh. The refresh is just when someone measured it.
+
+**The key facts strip went invisible.** The container got the new navy
+background but each tile inside kept its own pale blue, so white text
+landed on pale blue. Caught on screen rather than by the contrast checker,
+because the checker deliberately skips anything over a gradient.
+
+## Contrast
+
+Every surface the refresh introduced was measured at its **lightest point**,
+since all the text on them is white:
+
+| Surface | Contrast | Needs |
+|---|---|---|
+| Emergency bar | 5.66:1 | 4.5 |
+| Emergency number pill | 4.54:1 | 4.5 |
+| Header | 5.17:1 | 4.5 |
+| Header nav, hovered | 5.13:1 | 4.5 |
+| Facts tile | 14.99:1 | 4.5 |
+| Footer | 13.36:1 | 4.5 |
+| Primary button | 5.71:1 | 4.5 |
+| Quick action — ETU | 5.66:1 | 4.5 |
+| Quick action — ambulance | 6.60:1 | 4.5 |
+| Quick action — book | 5.71:1 | 4.5 |
+
+The first accent colour chosen, `#0891a8`, measured **3.73:1** on the
+button and failed. It looked perfectly good. It is now `#06717f`.
+
+### A cost worth stating
+
+The audit tool refuses to judge text over a gradient, and the refresh put
+gradients behind most of the page. Items it can no longer measure went from
+**27 to 234**. Those are the numbers in the table above, checked by hand —
+but it does mean the automated check now covers less of the site than it
+did before the refresh. Anything added to these surfaces later needs
+measuring by hand too.
+
+## Verified
+
+| Check | Result |
+|---|---|
+| Horizontal overflow — 14 pages × 3 languages × 4 widths | **0** |
+| Nav breakpoint, 9 widths × 3 languages | **0 overflowing** |
+| Accessibility audit, fail level | **0** |
+| Accessibility audit, warn level | **0** |
+| Translation coverage | Sinhala 145/145, Tamil 114/145, **0 unused** |
+| Quick rail present and on screen, every page and width | yes |
+| Tap targets | unchanged; emergency still 44px on phone |
+
+`prefers-reduced-motion` is now honoured, which the Week 21 report had
+listed as outstanding. Every transition and hover lift the refresh adds is
+removed for anyone whose system asks for less movement.
+
+## Not done
+
+- **Zoom to 200%** — still unchecked, carried over from Week 21.
+- **A real screen reader pass** — still unchecked.
+- The intro video is untouched.
+- Page banners on inner pages still use the flat brand gradient. They pass
+  contrast at 6.6:1 and 9.0:1 and were left alone deliberately; they could
+  take the navy treatment if wanted.
