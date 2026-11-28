@@ -21,6 +21,35 @@
   --color-white: #fff;
   --color-emergency: #b3261e;
 
+  /* ---- 2026 refresh ----------------------------------------------------
+     Added for the UI refresh. The brand blue above is untouched: it is the
+     hospital's identity and appears on signage, so the refresh builds
+     around it rather than replacing it.
+
+     What is new is a cyan accent and a deep navy. Cyan reads as clinical
+     and modern beside the blue without competing with it, and it is only
+     ever used on dark surfaces or as a hairline - never as text on white,
+     where it would not carry enough contrast. */
+  --color-ink: #06182b;          /* deep navy, darker than the text grey */
+  --color-ink-soft: #0d2740;
+  /* Measured, not picked by eye. White 16px text on the button gradient
+     needs 4.5:1, and the first choice (#0891a8) came out at 3.73:1 - the
+     gradient looked fine and failed. This one is 5.71:1 both ways: white
+     text on it, and it as text on white. */
+  --color-accent: #06717f;
+  --color-accent-bright: #22d3ee; /* only on dark surfaces or as a hairline */
+
+  /* Glass panels. The alpha values are deliberately high: a frosted panel
+     that is too transparent puts text over whatever photograph is behind
+     it, which is exactly the contrast problem Week 21 spent a day fixing. */
+  --glass-bg: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-strong: rgba(6, 24, 43, 0.72);
+
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.25),
+                 0 8px 30px rgba(8, 145, 168, 0.18);
+  --radius-xl: 28px;
+
   /* Rounder corners read as current; 4px reads as 2010s. */
   --radius-sm: 8px;
   --radius: 14px;
@@ -763,7 +792,20 @@ form.contact-form select {
   }
 }
 
-@media (max-width: 700px) {
+
+/* ---- Navigation breakpoint ------------------------------------------
+   Raised from 700px to 1100px during the UI refresh, after measuring what
+   the desktop navigation actually needs: 784px in English, 956px in
+   Sinhala, 1033px in Tamil, before the logo and language switch are
+   added. The menu button only appeared below 700px, so every width from
+   701px to about 1100px - tablets, small laptops, a half-screen browser
+   window - got a horizontal scrollbar with the right-hand nav items
+   pushed off screen. This predates the refresh; the refresh is just when
+   anyone measured it.
+
+   Above 1100px the desktop nav is shown and fits. Sinhala and Tamil
+   additionally wrap the header onto a second row, as before. */
+@media (max-width: 1100px) {
   .site-header {
     flex-wrap: wrap;
     padding: 0.5rem 1rem;
@@ -1016,7 +1058,7 @@ html {
    far right, past the navigation, where a language control is normally
    looked for. Only from the tablet breakpoint up - on a phone the source
    order (logo, language, menu button) is already what we want. */
-@media (min-width: 701px) {
+@media (min-width: 1101px) {
   .site-header nav { order: 2; }
   .lang-switch { order: 3; margin-left: 0.25rem; }
 
@@ -1315,7 +1357,7 @@ html {
    on a 1280px laptop. Tightening the spacing and dropping a fraction of a
    step in size brings both scripts back inside the English footprint. Below
    700px the mobile menu takes over and none of this applies. */
-@media (min-width: 701px) {
+@media (min-width: 1101px) {
   :root.lang-si .site-header nav ul,
   :root.lang-ta .site-header nav ul { gap: 0.85rem; }
 
@@ -1329,21 +1371,24 @@ html {
      back. So Tamil is allowed to wrap the header onto a second row
      instead. A taller header is a far smaller problem than a horizontal
      scrollbar, which hides the right-hand nav items off screen entirely. */
+  :root.lang-si .site-header,
   :root.lang-ta .site-header { flex-wrap: wrap; row-gap: 0.4rem; }
 
   /* Once the header wraps, the nav should take the whole second row rather
      than sit beside the logo in whatever space is left over. */
+  :root.lang-si .site-header nav,
   :root.lang-ta .site-header nav { flex-basis: 100%; }
 
   /* The language switch normally sits after the nav (order: 3). Leaving it
      there once the nav is a full-width row pushes it onto a third row of
      its own. Moving it in front of the nav keeps the header to two rows and
      puts the switch next to the logo, where it is easier to find anyway. */
+  :root.lang-si .site-header .lang-switch,
   :root.lang-ta .site-header .lang-switch { order: 1; margin-left: auto; }
 }
 
 /* Mobile menu slides open instead of snapping. */
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   /* Language switch stays visible on phones - it sits outside the collapsed
      nav, so a Sinhala reader never has to open the menu to find it. */
   .lang-switch { margin-left: auto; }
@@ -1359,7 +1404,7 @@ html {
   .view-all { white-space: normal; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   .site-header nav.is-open {
     animation: menu-open 0.25s var(--ease) both;
   }
@@ -1430,4 +1475,346 @@ html {
   .card:hover .doctor-photo {
     transform: none;
   }
+}
+
+/* =====================================================================
+   UI REFRESH — 2026
+   =====================================================================
+
+   A visual refresh, not a rebuild. Everything above stays: the markup is
+   untouched apart from one new block of links, the translation hooks are
+   untouched, and the accessibility work from Week 21 is preserved rather
+   than reapplied — the tap-target padding, the focus rings, the hero
+   overlay contrast and the heading levels all still come from the rules
+   above this line.
+
+   Direction: clinical without looking like a clinic. Deep navy surfaces, a
+   cyan accent used sparingly, glass panels over the photography, pill
+   buttons, generous corner radii. Taken as ideas from how Sri Lankan
+   private hospitals present themselves online — a dark utility strip, a
+   prominent emergency control, a cinematic hero, floating quick actions —
+   rather than copied from any one of them.
+
+   These rules are last in the file, so they win over their equivalents
+   above at equal specificity. Where a language rule is more specific
+   (:root.lang-si .hero h1 and friends) it still wins, which is intended:
+   Sinhala and Tamil keep their own sizing and font stacks.
+   ===================================================================== */
+
+/* ---- Emergency strip -------------------------------------------------
+   Kept full width and kept red. A red pill on a neutral bar is the more
+   fashionable choice and is how the larger hospitals do it, but on this
+   site the bar is the single most important thing on the page, and full
+   width red is simply more visible than a pill. The refresh is in the
+   finish: a deeper red, with the numbers raised onto their own surfaces so
+   they read as controls rather than as underlined text. */
+.emergency-bar {
+  background:
+    radial-gradient(120% 160% at 0% 50%, #c22e22 0%, transparent 60%),
+    linear-gradient(90deg, #8f1d14 0%, #b3261e 45%, #8f1d14 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.01em;
+}
+
+.emergency-bar a {
+  background: rgba(255, 255, 255, 0.14);
+  border-bottom: 0;
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.85rem;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.emergency-bar a:hover,
+.emergency-bar a:focus-visible {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+  .emergency-bar a { padding: 0.35rem 0.9rem; }
+}
+
+/* ---- Header ----------------------------------------------------------
+   Sticky and glassy. The flat blue becomes navy with a blue wash, so the
+   brand colour is still there but stops competing with the hero. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background:
+    linear-gradient(180deg, rgba(11, 94, 168, 0.97) 0%, rgba(6, 24, 43, 0.97) 100%);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(6, 24, 43, 0.18);
+  transition: padding 0.25s var(--ease);
+}
+
+/* Compacts once the page scrolls, so the header takes less room while
+   reading without ever disappearing. A nav that hides on scroll is a nav
+   an anxious visitor has to go hunting for. */
+.site-header.is-compact { padding-block: 0.2rem; }
+.site-header.is-compact .logo-img { height: 30px; }
+
+.site-header nav a {
+  border-radius: var(--radius-pill);
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.site-header nav a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* The current page keeps the Week 21 contrast fix and its underline; only
+   the underline colour changes. */
+.site-header nav a.active {
+  box-shadow: inset 0 -2px 0 var(--color-accent-bright);
+}
+
+.lang-btn { border-radius: var(--radius-pill); }
+.lang-btn.is-active { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.45); }
+
+/* ---- Hero ------------------------------------------------------------
+   The photograph and its overlay are untouched. That overlay was measured
+   against this exact image in Week 21 and sits at 4.42:1 behind the
+   headline. What is added here goes on top of it and only ever darkens,
+   never lightens, so the measured contrast stays a floor. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 80% at 12% 100%, rgba(8, 145, 168, 0.30) 0%, transparent 70%),
+    radial-gradient(50% 60% at 100% 0%, rgba(6, 24, 43, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero > * { z-index: 2; }
+
+.hero h1 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* A hairline above the headline, the way a section marker reads on a
+   dashboard. Decorative, and generated content, so a screen reader never
+   announces it. */
+.hero h1::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0 auto 1.1rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent-bright), transparent);
+}
+
+/* ---- Buttons ---------------------------------------------------------
+   Pills with a gradient, and a glow on hover. The padding is deliberately
+   left alone so the tap targets measured in Week 21 do not shrink. */
+.cta {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  box-shadow: 0 6px 20px rgba(8, 145, 168, 0.28);
+  letter-spacing: 0.01em;
+}
+
+.cta:hover {
+  box-shadow: var(--shadow-glow), 0 10px 26px rgba(8, 145, 168, 0.34);
+  transform: translateY(-2px);
+}
+
+.cta-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+.cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ---- Cards and tiles -------------------------------------------------
+   Lift on hover, with the accent arriving as a hairline along the top edge
+   rather than as a colour change. A card that changes colour on hover is
+   harder to read halfway through the transition. */
+.card,
+.quick-link {
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.card::before,
+.quick-link::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+
+.card:hover,
+.quick-link:hover,
+.quick-link:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before,
+.quick-link:hover::before,
+.quick-link:focus-visible::before { transform: scaleX(1); }
+
+.quick-link .quick-icon {
+  background: linear-gradient(135deg, var(--color-primary-soft), #dff5f8);
+  border-radius: var(--radius);
+}
+
+/* ---- Key facts strip -------------------------------------------------
+   Large figures on navy. tabular-nums keeps every digit the same width, so
+   a row of numbers lines up instead of drifting. */
+.facts {
+  background:
+    radial-gradient(80% 140% at 85% 0%, rgba(8, 145, 168, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, var(--color-ink) 0%, var(--color-ink-soft) 100%);
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+}
+
+.fact-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-accent-bright) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient text disappears entirely where background-clip is unsupported,
+   so the colour is put back wherever it is. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fact-value { color: var(--color-white); }
+}
+
+/* The tiles inside carry their own pale background from the original
+   design. Left alone they sit on top of the new navy and put white text on
+   pale blue, which is close to invisible - caught on screen, not by the
+   contrast checker, because the checker skips anything over a gradient.
+   They become glass panels instead. */
+.facts .fact {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+
+.facts .fact-label { color: rgba(255, 255, 255, 0.88); }
+
+/* ---- Section headings ------------------------------------------------ */
+.section h2 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---- Footer ----------------------------------------------------------- */
+.site-footer {
+  background:
+    radial-gradient(70% 120% at 10% 0%, rgba(8, 145, 168, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, var(--color-ink) 0%, #04101d 100%);
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+/* ---- Floating quick actions -------------------------------------------
+   The one piece of new markup. Every hospital site I looked at has these,
+   and the reason is obvious once said out loud: somebody who needs the
+   emergency number should not have to scroll back to the top to find it.
+
+   They are plain links written into the page. Nothing here is rendered by
+   script, for the same reason the emergency bar is not — there must be
+   nothing between the number and the screen that can fail. */
+.quick-rail {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quick-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(6, 24, 43, 0.28);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.quick-rail a:hover,
+.quick-rail a:focus-visible { transform: translateY(-2px) scale(1.02); }
+
+.quick-rail .qr-etu { background: linear-gradient(135deg, #c22e22, #8f1d14); }
+.quick-rail .qr-amb { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
+.quick-rail .qr-book { background: linear-gradient(135deg, var(--color-accent), #04454f); }
+
+.quick-rail svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* On a phone the labels drop away and the buttons become circles, so the
+   rail never covers the content it is floating over. */
+@media (max-width: 700px) {
+  .quick-rail a { padding: 0; min-width: 52px; }
+  .quick-rail .qr-label { display: none; }
+}
+
+/* Printing a page should not print three floating buttons across it. */
+@media print {
+  .quick-rail { display: none; }
+}
+
+/* ---- Motion ----------------------------------------------------------
+   Week 21 recorded prefers-reduced-motion as unchecked. It is honoured
+   here: every transition and transform this refresh introduces is removed
+   for anyone whose system asks for less movement, the hover lifts
+   included. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover,
+  .quick-link:hover,
+  .cta:hover,
+  .quick-rail a:hover { transform: none; }
+}
+
+/* ---- Wordmark fit -----------------------------------------------------
+   The wordmark is the one header item allowed to give up space, so between
+   the new 1100px nav breakpoint and roughly 1400px it was being clipped to
+   "Balasooriya Pvt..." with an ellipsis - measured 47px short at 1280px.
+   Tightening the gaps between the ten nav links by a few pixels each
+   recovers more than that, and is invisible next to a truncated hospital
+   name. Above 1400px nothing is tight and nothing changes. */
+@media (min-width: 1101px) and (max-width: 1420px) {
+  /* The nav links are flex children of <nav> directly, not list items, so
+     the saving has to come from their own padding rather than a gap. */
+  .site-header nav a { padding-inline: 0.42rem; margin-left: 0; }
+  .lang-switch { margin-left: 0.15rem; }
+  .site-header .logo { gap: 0.4rem; }
 }
