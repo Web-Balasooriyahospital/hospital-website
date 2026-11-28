@@ -18,9 +18,41 @@ common is the useful part, and all three do the same four things:
 | Floating quick-action buttons on the right edge | New: ETU, ambulance, book |
 
 Kings uses Poppins at weight 900 and a lime/yellow palette; Durdans is
-teal; Nawaloka is red-on-dark with orange CTAs. We stayed on the hospital's
-own blue, because it is on the signage and the logo, and added a cyan
-accent rather than adopting anyone else's colour.
+teal; Nawaloka is red-on-dark with orange CTAs. None of those are ours.
+
+## The palette
+
+Sampled from the hospital's own assets — the logo file, a photograph of the
+building, and the Facebook promo — rather than chosen by eye.
+
+| Token | Value | Where it came from |
+|---|---|---|
+| `--color-primary-dark` | `#012f88` | The logo. 54% of that image by area. |
+| `--color-primary` | `#0a4387` | The lighter blue in the logo and the signage. |
+| `--color-accent` | `#f58423` | The building, and the call buttons on the promo. |
+| `--color-ink` | `#021a42` | A deepened version of the logo blue. |
+| cross red | `#d8434b` | The red cross in the logo. |
+
+**The first version of this refresh used a cyan accent.** Cyan appears
+nowhere in the hospital's identity — it was invented. Orange is all over
+it: the whole building is orange, and so is every call-to-action on their
+own marketing. The palette is now sampled rather than imagined.
+
+### How the orange has to be used
+
+Measured, and it decides the design:
+
+| | Contrast |
+|---|---|
+| White text on `#f58423` | **2.56:1** — fails |
+| `#f58423` as text on white | **2.56:1** — fails |
+| Dark ink on `#f58423` | **6.43:1** — passes |
+
+So orange is a **fill that carries dark text**, never a text colour and
+never a white-text background. That is also how the hospital's own promo
+uses it. The primary button and the Book quick action are orange with deep
+navy text on them; `--color-accent-ink` (`#a34f06`, 5.71:1) exists for the
+rare case where orange *text* is wanted on white.
 
 ## What changed
 
@@ -119,21 +151,24 @@ because the checker deliberately skips anything over a gradient.
 Every surface the refresh introduced was measured at its **lightest point**,
 since all the text on them is white:
 
+Measured on the brand palette, each surface at its **lightest** point:
+
 | Surface | Contrast | Needs |
 |---|---|---|
 | Emergency bar | 5.66:1 | 4.5 |
 | Emergency number pill | 4.54:1 | 4.5 |
-| Header | 5.17:1 | 4.5 |
-| Header nav, hovered | 5.13:1 | 4.5 |
-| Facts tile | 14.99:1 | 4.5 |
-| Footer | 13.36:1 | 4.5 |
-| Primary button | 5.71:1 | 4.5 |
-| Quick action — ETU | 5.66:1 | 4.5 |
-| Quick action — ambulance | 6.60:1 | 4.5 |
-| Quick action — book | 5.71:1 | 4.5 |
+| Header, white on `#0a4387` | 9.70:1 | 4.5 |
+| Header, white on logo blue | 11.91:1 | 4.5 |
+| Primary button, ink on orange | 6.68:1 | 4.5 |
+| Quick action — book | 8.26:1 | 4.5 |
+| Facts label on tile | 11.31:1 | 4.5 |
+| Facts numeral, orange end | 5.57:1 | 4.5 |
+| Footer | 17.09:1 | 4.5 |
+| Help panel links | 11.28:1 | 4.5 |
 
-The first accent colour chosen, `#0891a8`, measured **3.73:1** on the
-button and failed. It looked perfectly good. It is now `#06717f`.
+Two colour choices failed on the way here and were replaced after
+measuring: the original cyan `#0891a8` at **3.73:1** on the button, and
+white-on-orange at **2.56:1**. Both looked fine.
 
 ### A cost worth stating
 
