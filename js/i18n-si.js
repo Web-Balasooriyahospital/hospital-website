@@ -190,6 +190,21 @@
     'quick.book': 'වෙන් කරන්න',
     'quick.bookAria': 'දිනයක් වෙන් කරවා ගන්න',
 
+    // --- help panel ---
+    'quick.chat': 'උදව්',
+    'quick.chatAria': 'සහාය පැනල විවෘත කරන්න',
+    'quick.chatTitle': 'අපි ඔබට කෙසේ උදව් කළ හැකිද?',
+    'quick.chatClose': 'වසන්න',
+    'quick.chatNote': 'මෙම සහායකය රෝහලට පැමිණීම පිළිබඳ ප්‍රශ්නවලට පිළිතුරු සපයි. වෙද්‍ය උපදෙස් ලබා දීමට නොහැකිය.',
+    'quick.chatBook': 'දිනයක් වෙන් කරවා ගන්න',
+    'quick.chatDoctor': 'විශේෂත්ව වෙද්‍යවරයකු සොයන්න',
+    'quick.chatDept': 'අංශ බලන්න',
+    'quick.chatHours': 'වේලාවන් සහ අපව සොයා ගන්නෙ අයුරු',
+    'quick.chatBilling': 'රක්ෂණය සහ බිල්පත්',
+    'quick.chatPerson': 'කෙනෙකු සමඟ කතා කරන්න:',
+    'quick.chatUrgent': 'හදිසි වෙද්‍ය තත්තවයක්ද?',
+    'quick.chatUrgentText': 'ක්ෂණිකව හදිසි ප්‍රතිකාර ඒකකයට අමතන්න, මෙහි බලා සිටින්න එපා.',
+
     // --- shared ---
     'common.skipToContent': 'අන්තර්ගතයට යන්න',
     'common.footer': '© 2026 බාලසූරිය පෞද්ගලික රෝහල. සියලු හිමිකම් ඇවිරිණි.'

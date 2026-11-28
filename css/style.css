@@ -1818,3 +1818,138 @@ html {
   .lang-switch { margin-left: 0.15rem; }
   .site-header .logo { gap: 0.4rem; }
 }
+
+/* ---- Help panel -------------------------------------------------------
+   The fourth quick action opens this. It is not a symptom checker and must
+   not become one without the clinical approval and compliance sign-off the
+   project plan requires — so it answers practical questions and hands the
+   visitor to a person. Everything inside is a plain link or a phone
+   number, including both routes out in an emergency. */
+.qr-chat {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  background: linear-gradient(135deg, #3f4d8a, #27306080);
+  background: linear-gradient(135deg, #3f4d8a, #273060);
+}
+
+.chat-panel {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: calc(max(0.9rem, env(safe-area-inset-bottom)) + 236px);
+  z-index: 71;
+  width: min(320px, calc(100vw - 1.5rem));
+  padding: 0.9rem 1rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 44px rgba(6, 24, 43, 0.22);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  /* The rail is four buttons tall, so on a short window the panel would run
+     off the top of the screen and take its heading and close button with
+     it. Capped against the viewport and allowed to scroll instead. */
+  max-height: calc(100vh - 17rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-panel[hidden] { display: none; }
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.chat-close {
+  border: 0;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-muted);
+  border-radius: var(--radius-sm);
+  /* 24px minimum tap target, same rule as the rest of the site. */
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.chat-close:hover { color: var(--color-text); background: var(--color-surface-alt); }
+
+.chat-note {
+  margin: 0 0 0.7rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.chat-options { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.chat-options li + li { margin-top: 0.3rem; }
+
+.chat-options a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.chat-options a:hover,
+.chat-options a:focus-visible {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.chat-human {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+/* Both phone numbers in this panel are inline links, so their tap box was
+   only as tall as the digits - 20px, under the 24px minimum. Same padding
+   fix used elsewhere on the site. These two matter more than most: one of
+   them is the emergency unit. */
+.chat-human a,
+.chat-urgent a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.chat-human a { color: var(--color-primary-dark); font-weight: 700; }
+
+/* The emergency route out. Styled to be the most visible thing in the panel
+   after the options, because somebody opening a chat window in a real
+   emergency is the case this has to handle well. */
+.chat-urgent {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: #fdecea;
+  border: 1px solid #f3c3bf;
+  color: #7a1810;
+  font-size: 0.8rem;
+}
+
+.chat-urgent a { color: #7a1810; font-weight: 700; white-space: nowrap; }
+
+/* On a phone the rail is circles, so the panel sits above a shorter stack
+   and spans the width with a gutter. */
+@media (max-width: 700px) {
+  .chat-panel {
+    bottom: calc(max(0.9rem, env(safe-area-inset-bottom)) + 236px);
+    left: max(0.75rem, env(safe-area-inset-left));
+    width: auto;
+  }
+}

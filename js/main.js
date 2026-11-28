@@ -271,3 +271,75 @@ function initIntroVideo() {
   }, { passive: true });
   update();
 })();
+
+// Help panel behind the fourth quick-action button.
+//
+// Note what this deliberately is not: there is no message box and no
+// assistant. The project plan gates any symptom-checking behind clinical
+// approval of the triage logic and a compliance sign-off, so until that
+// exists the panel answers practical questions and hands over to a person.
+// When the AI does arrive it replaces the contents of #chat-panel; the
+// button, the open/close behaviour and the emergency route stay as they are.
+(function () {
+  'use strict';
+
+  // The quick rail and this panel sit at the very end of the document, after
+  // the script tags, so at the point this file runs neither exists yet.
+  // Waiting for DOMContentLoaded makes the order in the markup irrelevant.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  function init() {
+  var toggle = document.getElementById('chat-toggle');
+  var panel = document.getElementById('chat-panel');
+  if (!toggle || !panel) return;
+  var closeBtn = document.getElementById('chat-close');
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      // Move focus into the panel so a keyboard user lands inside what they
+      // just opened rather than staying on the button behind it. The first
+      // option, not the close button - landing on "close" is a poor first
+      // thing to hear when you have just asked for help.
+      var first = panel.querySelector('.chat-options a') ||
+                  panel.querySelector('a, button');
+      if (first) first.focus();
+    }
+  }
+
+  function close(returnFocus) {
+    setOpen(false);
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(panel.hidden);
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', function () { close(true); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) close(true);
+  });
+
+  // Clicking away closes it. The rail itself is excluded so the button can
+  // toggle rather than being closed and reopened by the same click.
+  document.addEventListener('click', function (e) {
+    if (panel.hidden) return;
+    if (panel.contains(e.target) || toggle.contains(e.target)) return;
+    close(false);
+  });
+
+  // A link inside the panel navigates away; leaving the panel open behind
+  // the new page is not possible, but closing keeps the state tidy if the
+  // link is ever changed to an in-page anchor.
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close(false);
+  });
+  }
+})();
