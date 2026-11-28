@@ -1,8 +1,8 @@
 :root {
   /* Brand blue, kept as the identity but given proper light and dark steps
      so surfaces can be tinted instead of everything using one flat colour. */
-  --color-primary: #0b5ea8;
-  --color-primary-dark: #084a85;
+  --color-primary: #0a4387;      /* brand blue, from the logo */
+  --color-primary-dark: #012f88; /* the logo's own blue */
   --color-primary-soft: #e8f1fa;
   --color-primary-softer: #f4f8fc;
 
@@ -30,14 +30,23 @@
      and modern beside the blue without competing with it, and it is only
      ever used on dark surfaces or as a hairline - never as text on white,
      where it would not carry enough contrast. */
-  --color-ink: #06182b;          /* deep navy, darker than the text grey */
-  --color-ink-soft: #0d2740;
-  /* Measured, not picked by eye. White 16px text on the button gradient
-     needs 4.5:1, and the first choice (#0891a8) came out at 3.73:1 - the
-     gradient looked fine and failed. This one is 5.71:1 both ways: white
-     text on it, and it as text on white. */
-  --color-accent: #06717f;
-  --color-accent-bright: #22d3ee; /* only on dark surfaces or as a hairline */
+  /* Sampled from the hospital's own assets - the logo file, the signage and
+     the Facebook promo - rather than invented. The logo is 54% #012f88 by
+     area, the cross is #d8434b, and the building and the promo's call
+     buttons are #f58423.
+
+     The first version of this refresh used a cyan accent, which appears
+     nowhere in the hospital's identity. Orange does, everywhere. */
+  --color-ink: #021a42;          /* deep navy, from the logo blue */
+  --color-ink-soft: #0a2a5e;
+
+  /* THE ORANGE IS A FILL, NOT A TEXT COLOUR. Measured: white on it is
+     2.56:1 and it as text on white is 2.56:1 - both fail. Dark ink on it is
+     6.43:1 and passes comfortably, which is why every orange surface here
+     carries dark text. For orange *text* use --color-accent-ink. */
+  --color-accent: #f58423;        /* brand orange; dark text only */
+  --color-accent-ink: #a34f06;    /* orange dark enough to read on white, 5.71:1 */
+  --color-accent-bright: #f58423; /* hairlines and edges on dark surfaces */
 
   /* Glass panels. The alpha values are deliberately high: a frosted panel
      that is too transparent puts text over whatever photograph is behind
@@ -46,8 +55,8 @@
   --glass-border: rgba(255, 255, 255, 0.18);
   --glass-strong: rgba(6, 24, 43, 0.72);
 
-  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.25),
-                 0 8px 30px rgba(8, 145, 168, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(245, 132, 35, 0.35),
+                 0 8px 30px rgba(245, 132, 35, 0.22);
   --radius-xl: 28px;
 
   /* Rounder corners read as current; 4px reads as 2010s. */
@@ -1568,7 +1577,7 @@ html {
 }
 
 .lang-btn { border-radius: var(--radius-pill); }
-.lang-btn.is-active { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.45); }
+.lang-btn.is-active { box-shadow: 0 0 0 1px rgba(245, 132, 35, 0.55); }
 
 /* ---- Hero ------------------------------------------------------------
    The photograph and its overlay are untouched. That overlay was measured
@@ -1580,7 +1589,7 @@ html {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 80% at 12% 100%, rgba(8, 145, 168, 0.30) 0%, transparent 70%),
+    radial-gradient(60% 80% at 12% 100%, rgba(2, 26, 66, 0.38) 0%, transparent 70%),
     radial-gradient(50% 60% at 100% 0%, rgba(6, 24, 43, 0.45) 0%, transparent 70%);
   pointer-events: none;
 }
@@ -1610,13 +1619,16 @@ html {
    left alone so the tap targets measured in Week 21 do not shrink. */
 .cta {
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-  box-shadow: 0 6px 20px rgba(8, 145, 168, 0.28);
+  /* Orange, like the call buttons on the hospital's own promo, with dark
+     ink on it rather than white - 6.43:1 against white's 2.56:1. */
+  background: linear-gradient(135deg, #f9a04a 0%, var(--color-accent) 100%);
+  color: var(--color-ink);
+  box-shadow: 0 6px 20px rgba(245, 132, 35, 0.34);
   letter-spacing: 0.01em;
 }
 
 .cta:hover {
-  box-shadow: var(--shadow-glow), 0 10px 26px rgba(8, 145, 168, 0.34);
+  box-shadow: var(--shadow-glow), 0 10px 26px rgba(245, 132, 35, 0.40);
   transform: translateY(-2px);
 }
 
@@ -1625,6 +1637,10 @@ html {
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(8px);
   box-shadow: none;
+  /* The primary button now takes dark ink because it is orange. This one is
+     a glass panel on the dark hero photograph and must stay white, or it
+     would inherit that ink and become unreadable. */
+  color: var(--color-white);
 }
 
 .cta-secondary:hover {
@@ -1668,7 +1684,7 @@ html {
 .quick-link:focus-visible::before { transform: scaleX(1); }
 
 .quick-link .quick-icon {
-  background: linear-gradient(135deg, var(--color-primary-soft), #dff5f8);
+  background: linear-gradient(135deg, var(--color-primary-soft), #fde8d2);
   border-radius: var(--radius);
 }
 
@@ -1677,7 +1693,7 @@ html {
    a row of numbers lines up instead of drifting. */
 .facts {
   background:
-    radial-gradient(80% 140% at 85% 0%, rgba(8, 145, 168, 0.35) 0%, transparent 60%),
+    radial-gradient(80% 140% at 85% 0%, rgba(245, 132, 35, 0.20) 0%, transparent 60%),
     linear-gradient(135deg, var(--color-ink) 0%, var(--color-ink-soft) 100%);
   border-radius: var(--radius-lg);
   color: var(--color-white);
@@ -1721,9 +1737,9 @@ html {
 /* ---- Footer ----------------------------------------------------------- */
 .site-footer {
   background:
-    radial-gradient(70% 120% at 10% 0%, rgba(8, 145, 168, 0.22) 0%, transparent 60%),
+    radial-gradient(70% 120% at 10% 0%, rgba(245, 132, 35, 0.14) 0%, transparent 60%),
     linear-gradient(180deg, var(--color-ink) 0%, #04101d 100%);
-  border-top: 1px solid rgba(34, 211, 238, 0.22);
+  border-top: 3px solid var(--color-accent);
 }
 
 /* ---- Floating quick actions -------------------------------------------
@@ -1767,7 +1783,10 @@ html {
 
 .quick-rail .qr-etu { background: linear-gradient(135deg, #c22e22, #8f1d14); }
 .quick-rail .qr-amb { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
-.quick-rail .qr-book { background: linear-gradient(135deg, var(--color-accent), #04454f); }
+.quick-rail .qr-book {
+  background: linear-gradient(135deg, #f9a04a, var(--color-accent));
+  color: var(--color-ink);
+}
 
 .quick-rail svg { width: 20px; height: 20px; flex: 0 0 auto; }
 
@@ -1817,6 +1836,10 @@ html {
   .site-header nav a { padding-inline: 0.42rem; margin-left: 0; }
   .lang-switch { margin-left: 0.15rem; }
   .site-header .logo { gap: 0.4rem; }
+  /* Still five pixels short of the full name once the webfont loads.
+     Horizontal padding only, so the buttons keep their height and stay
+     above the 24px tap minimum. */
+  .lang-btn { padding-inline: 0.6rem; }
 }
 
 /* ---- Help panel -------------------------------------------------------
@@ -1829,8 +1852,11 @@ html {
   border: 0;
   font: inherit;
   cursor: pointer;
-  background: linear-gradient(135deg, #3f4d8a, #27306080);
-  background: linear-gradient(135deg, #3f4d8a, #273060);
+  /* The rail reads as one family: red for the emergency unit, brand blue
+     for the ambulance, the logo's deeper blue here, orange for booking.
+     The indigo this started as was picked before the brand palette existed
+     and matched nothing. */
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-ink));
 }
 
 .chat-panel {
