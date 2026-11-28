@@ -242,3 +242,32 @@ function initIntroVideo() {
   // nothing playing and no way past it. Close immediately instead.
   video.addEventListener('error', close);
 }
+
+// Shrinks the sticky header slightly once the page has scrolled, so it takes
+// less room while reading. It never hides: a navigation bar that disappears
+// on scroll is one an anxious visitor has to go hunting for, and this is a
+// hospital site.
+//
+// Purely cosmetic, so it is wrapped in a guard and a passive listener - if
+// anything here throws, the header simply stays full height.
+(function () {
+  'use strict';
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+
+  // Respect a request for less movement: no size change at all.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce && reduce.matches) return;
+
+  var ticking = false;
+  function update() {
+    header.classList.toggle('is-compact', window.scrollY > 90);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+})();
