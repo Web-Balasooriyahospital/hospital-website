@@ -60,6 +60,44 @@ phone they collapse to circles, which is why each carries a translated
 font stack from Week 19 but was never in the Google Fonts link, so Tamil
 had been relying on whatever the device happened to have.
 
+## Help panel (the chat button)
+
+A fourth quick action opens a small panel. **It is deliberately not a
+symptom checker**, and it must not become one by accident.
+
+The project plan is explicit: *"the symptom-checker chatbot does not begin
+development until hospital clinical staff have approved the triage logic
+and required medical disclaimers, and legal/compliance has signed off."*
+Until that exists, a box on a hospital website that accepts a description
+of symptoms is a liability, whatever is behind it.
+
+So the panel:
+
+- answers practical questions — booking, consultants, departments, hours,
+  billing — as five plain links
+- says in the first line that it cannot give medical advice
+- gives the reception number to reach a person
+- carries an emergency block, styled to be the most visible thing in it,
+  because someone opening a chat window during a real emergency is the case
+  this has to handle well
+
+**There is no message box and no assistant.** When the AI is approved it
+replaces the contents of `#chat-panel`; the button, the open/close
+behaviour and the emergency route stay exactly as they are.
+
+Behaviour: opens on click, closes on Escape, on the close button, on a
+second click of the toggle, or on a click outside. Focus moves to the first
+option on open — not the close button, which is a poor first thing to hear
+when you have just asked for help — and returns to the toggle on Escape.
+`aria-expanded` tracks the state. Height is capped against the viewport and
+scrolls, so the heading never runs off the top of a short window.
+
+Fully translated: 13 keys in Sinhala and Tamil.
+
+The accessibility audit found one real defect in it — both phone numbers
+were inline links with a 20px tap box, under the 24px minimum. One of them
+is the emergency unit. Both are now 28px.
+
 ## Two bugs this found
 
 **The navigation breakpoint was wrong, and had been for months.** The menu
