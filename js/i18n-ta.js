@@ -163,6 +163,14 @@
     'news.filterAll': 'அனைத்தும்',
     'booking.missingFields': 'தயவுசெய்து உங்கள் பெயர், தொலைபேசி எண் மற்றும் விருப்பமான தேதியை நிரப்பவும்.',
 
+    // --- floating quick actions (UI refresh) ---
+    'quick.etu': 'அவசரம்',
+    'quick.etuAria': 'அவசர சிகிச்சைப் பிரிவை அழைக்கவும்',
+    'quick.ambulance': 'அம்புலன்ஸ்',
+    'quick.ambulanceAria': 'அம்புலன்ஸ் சேவையை அழைக்கவும்',
+    'quick.book': 'முன்பதிவு',
+    'quick.bookAria': 'சந்திப்பு முன்பதிவு செய்யவும்',
+
     // --- shared ---
     'common.skipToContent': 'உள்ளடக்கத்திற்குச் செல்க',
     'common.footer': '© 2026 பாலசூரிய தனியார் மருத்துவமனை. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.'

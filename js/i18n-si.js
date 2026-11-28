@@ -182,6 +182,14 @@
     'news.filterAll': 'සියල්ල',
     'booking.missingFields': 'කරුණාකර ොබේ නම, දුරකථන අංකය සහ කැමති දිනය උපතා ගන්න.',
 
+    // --- floating quick actions (UI refresh) ---
+    'quick.etu': 'හදිසි',
+    'quick.etuAria': 'හදිසි ප්‍රතිකාර ඒකකයට අමතන්න',
+    'quick.ambulance': 'ගිලන් රථ',
+    'quick.ambulanceAria': 'ගිලන් රථ සේවයට අමතන්න',
+    'quick.book': 'වෙන් කරන්න',
+    'quick.bookAria': 'දිනයක් වෙන් කරවා ගන්න',
+
     // --- shared ---
     'common.skipToContent': 'අන්තර්ගතයට යන්න',
     'common.footer': '© 2026 බාලසූරිය පෞද්ගලික රෝහල. සියලු හිමිකම් ඇවිරිණි.'
