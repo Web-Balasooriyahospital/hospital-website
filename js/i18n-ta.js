@@ -132,6 +132,17 @@
     'booking.pastDate': 'கடந்த தேதியை அல்லாமல் வேறு தேதியைத் தேர்ந்தெடுக்கவும்.',
     'booking.notSentLead': 'இந்தப் படிவம் இன்னும் வரவேற்புப் பணியாளர்களுடன் இணைக்கப்படவில்லை, எனவே உங்கள் கோரிக்கை அனுப்பப்படவில்லை. தயவுசெய்து அழைக்கவும் ',
     'booking.notSentTail': ' — இணய முன்பதிவு விரைவில் வரவிருக்கிறது.',
+    'booking.timeLabel': 'விருப்பமான நேரம்',
+    'booking.timeAny': 'எந்த நேரமும்',
+    'booking.timeMorning': 'காலை',
+    'booking.timeEvening': 'மதியம் அல்லது மாலை',
+    'booking.visitLabel': 'இது உங்கள் முதல் வருகையா?',
+    'booking.visitFirst': 'முதல் வருகை',
+    'booking.visitReturning': 'முன்பு வந்திருக்கிறேன்',
+    'booking.summaryTitle': 'உங்கள் கோரிக்கை — அழைக்கும் போது வாசிக்கவும்',
+    'booking.copy': 'இந்த விவரங்களை நகலெடு',
+    'booking.copied': 'நகலெடுக்கப்பட்டது.',
+    'booking.copyFailed': 'நகலெடுக்க முடியவில்லை. தயவுசெய்து விவரங்களை வாசிக்கவும்.',
     'booking.submit': 'கோரிக்கையை அனுப்பு',
 
     // --- doctor directory ---

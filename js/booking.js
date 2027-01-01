@@ -72,6 +72,9 @@ document.addEventListener('languagechange', () => {
   if (!dept) return;
   populateDepartments();
   populateDoctors(dept.value);
+  // A summary already on screen follows the language, without jumping.
+  const box = document.getElementById('booking-summary');
+  if (box && !box.hidden) showSummary(false);
 });
 
 // A past appointment date is always a mistake; block it in the picker.
@@ -84,6 +87,11 @@ function restrictDateToFuture() {
 // inputs and not only announced once into the air. aria-invalid is what a
 // screen reader reads out when the user later arrives at the field, and
 // moving focus to the first bad one saves them hunting for it.
+function hideSummary() {
+  const box = document.getElementById('booking-summary');
+  if (box) box.hidden = true;
+}
+
 function markInvalid(ids) {
   ['patient-name', 'patient-phone', 'booking-date'].forEach(function (id) {
     var el = document.getElementById(id);
@@ -101,6 +109,7 @@ function markInvalid(ids) {
 }
 
 function showError(message, ids) {
+  hideSummary();
   var status = document.getElementById('booking-status');
   status.textContent = message;
   status.className = 'form-status is-error';
@@ -157,4 +166,76 @@ function handleSubmit(e) {
     i18nText('booking.notSentTail',
       ' to book. Online booking is coming soon.') ));
   status.className = 'form-status is-warning';
+
+  showSummary(true);
+}
+
+// What the patient would tell reception, laid out so it can be read down the
+// phone or copied. Everything is written with textContent, so nothing typed
+// into the form can become markup.
+function selectedText(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.value) return '';
+  return el.options[el.selectedIndex].textContent.trim();
+}
+
+function prettyDate(iso) {
+  try {
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString(document.documentElement.lang || 'en',
+      { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  } catch (e) {
+    return iso;
+  }
+}
+
+function summaryRows() {
+  const visit = document.querySelector('input[name="booking-visit"]:checked');
+  const notes = document.getElementById('booking-notes').value.trim();
+  const rows = [
+    [i18nText('booking.name', 'Full Name'), document.getElementById('patient-name').value.trim()],
+    [i18nText('booking.phone', 'Phone Number'), document.getElementById('patient-phone').value.trim()],
+    [i18nText('booking.department', 'Department'), selectedText('booking-department')],
+    [i18nText('booking.doctor', 'Preferred Doctor'), selectedText('booking-doctor')],
+    [i18nText('booking.date', 'Preferred Date'), prettyDate(document.getElementById('booking-date').value)],
+    [i18nText('booking.timeLabel', 'Preferred time of day'),
+     document.getElementById('booking-time').value ? selectedText('booking-time') : ''],
+    [i18nText('booking.visitLabel', 'Is this your first visit?'),
+     visit ? visit.parentElement.textContent.trim() : ''],
+    [i18nText('booking.reason', 'Reason for Visit'), notes]
+  ];
+  // A line the patient left blank is left out, not shown as an empty label.
+  return rows.filter((r) => r[1]);
+}
+
+function showSummary(scroll) {
+  const box = document.getElementById('booking-summary');
+  const list = document.getElementById('booking-summary-list');
+  if (!box || !list) return;
+  const rows = summaryRows();
+  list.textContent = '';
+  rows.forEach(([label, value]) => {
+    const dt = document.createElement('dt');
+    dt.textContent = label;
+    const dd = document.createElement('dd');
+    dd.textContent = value;
+    list.append(dt, dd);
+  });
+  box.hidden = false;
+
+  const copy = document.getElementById('booking-copy');
+  // Clipboard access needs a secure page. Where it is unavailable the button
+  // stays hidden, and the summary is still there to read out.
+  if (copy && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    copy.hidden = false;
+    copy.onclick = () => {
+      const text = summaryRows().map(([l, v]) => l + ': ' + v).join('\n');
+      const note = document.getElementById('booking-copy-status');
+      navigator.clipboard.writeText(text).then(
+        () => { note.textContent = i18nText('booking.copied', 'Copied.'); },
+        () => { note.textContent = i18nText('booking.copyFailed', 'Could not copy. Please read the details out instead.'); }
+      );
+    };
+  }
+  if (scroll !== false) box.scrollIntoView({ block: 'nearest' });
 }

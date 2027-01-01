@@ -102,6 +102,23 @@
         <input type="date" id="booking-date" name="booking-date" required>
       </div>
       <div>
+        <label for="booking-time"><span data-i18n="booking.timeLabel">Preferred time of day</span>
+          <span class="label-optional" data-i18n="booking.optional">(optional)</span></label>
+        <select id="booking-time" name="booking-time">
+          <option value="" data-i18n="booking.timeAny">Any time</option>
+          <option value="morning" data-i18n="booking.timeMorning">Morning</option>
+          <option value="evening" data-i18n="booking.timeEvening">Afternoon or evening</option>
+        </select>
+      </div>
+      <fieldset class="form-choice">
+        <legend><span data-i18n="booking.visitLabel">Is this your first visit?</span>
+          <span class="label-optional" data-i18n="booking.optional">(optional)</span></legend>
+        <label class="choice"><input type="radio" name="booking-visit" value="first">
+          <span data-i18n="booking.visitFirst">First visit</span></label>
+        <label class="choice"><input type="radio" name="booking-visit" value="returning">
+          <span data-i18n="booking.visitReturning">I have been before</span></label>
+      </fieldset>
+      <div>
         <label for="booking-notes"><span data-i18n="booking.reason">Reason for Visit</span>
           <span class="label-optional" data-i18n="booking.optional">(optional)</span></label>
         <textarea id="booking-notes" name="booking-notes" rows="4"></textarea>
@@ -109,6 +126,17 @@
       <button type="submit" class="cta" data-i18n="booking.submit">Send Request</button>
       <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
     </form>
+
+    <!-- Filled in by js/booking.js once the form validates. The request is not
+         sent anywhere; this is what the patient reads out or copies when they
+         ring reception. -->
+    <section class="booking-summary" id="booking-summary" aria-labelledby="booking-summary-title" hidden>
+      <h2 id="booking-summary-title" data-i18n="booking.summaryTitle">Your request, to read out when you call</h2>
+      <dl id="booking-summary-list"></dl>
+      <button type="button" class="cta cta-small" id="booking-copy" hidden
+              data-i18n="booking.copy">Copy these details</button>
+      <p class="form-status" id="booking-copy-status" role="status" aria-live="polite"></p>
+    </section>
 
     <p class="form-note">Consultation hours are Monday–Friday 6:00–8:00 AM and
       after 4:00 PM, and Saturday–Sunday 6:00 AM–8:00 PM, with a night on-call

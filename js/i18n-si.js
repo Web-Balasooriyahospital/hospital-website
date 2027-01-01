@@ -150,6 +150,17 @@
     'booking.pastDate': 'කරුණාකර ගිය කාලයක නොවන දිනයක් තෝරන්න.',
     'booking.notSentLead': 'මෙම පෝරමය තවමත් පිළිගැනීමේ කාර්ය මණ්ඩලයට සම්බන්ධ කර නොමැති බැවින්, ඔබේ ඉල්ලීම යවා නොතිබේ. කරුණාකර අමතන්න ',
     'booking.notSentTail': ' — ඔන්ලැයින් වෙන් කරවා ගැනීම ඉතා ඉක්මනින් ආරම්භ වේ.',
+    'booking.timeLabel': 'කැමති වේලාව',
+    'booking.timeAny': 'ඕනෑම වේලාවක්',
+    'booking.timeMorning': 'උදෑසන',
+    'booking.timeEvening': 'දහවල් හෝ සවස',
+    'booking.visitLabel': 'මෙය ඔබේ පළමු පැමිණීම ද?',
+    'booking.visitFirst': 'පළමු පැමිණීම',
+    'booking.visitReturning': 'මීට පෙර පැමිණ ඇත',
+    'booking.summaryTitle': 'ඔබේ ඉල්ලීම — අමතන විට කියවන්න',
+    'booking.copy': 'මෙම විස්තර පිටපත් කරන්න',
+    'booking.copied': 'පිටපත් කළා.',
+    'booking.copyFailed': 'පිටපත් කළ නොහැකි විය. කරුණාකර විස්තර කියවන්න.',
     'booking.submit': 'ඉල්ලීම යවන්න',
 
     // --- doctor directory ---
