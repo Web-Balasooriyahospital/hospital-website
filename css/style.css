@@ -1760,7 +1760,8 @@ html {
   gap: 0.55rem;
 }
 
-.quick-rail a {
+.quick-rail a,
+.quick-rail button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1779,7 +1780,9 @@ html {
 }
 
 .quick-rail a:hover,
-.quick-rail a:focus-visible { transform: translateY(-2px) scale(1.02); }
+.quick-rail button:hover,
+.quick-rail a:focus-visible,
+.quick-rail button:focus-visible { transform: translateY(-2px) scale(1.02); }
 
 .quick-rail .qr-etu { background: linear-gradient(135deg, #c22e22, #8f1d14); }
 .quick-rail .qr-amb { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
@@ -1793,7 +1796,8 @@ html {
 /* On a phone the labels drop away and the buttons become circles, so the
    rail never covers the content it is floating over. */
 @media (max-width: 700px) {
-  .quick-rail a { padding: 0; min-width: 52px; }
+  .quick-rail a,
+  .quick-rail button { padding: 0; min-width: 52px; }
   .quick-rail .qr-label { display: none; }
 }
 
@@ -1820,7 +1824,8 @@ html {
   .card:hover,
   .quick-link:hover,
   .cta:hover,
-  .quick-rail a:hover { transform: none; }
+  .quick-rail a:hover,
+  .quick-rail button:hover { transform: none; }
 }
 
 /* ---- Wordmark fit -----------------------------------------------------
@@ -1849,6 +1854,12 @@ html {
    visitor to a person. Everything inside is a plain link or a phone
    number, including both routes out in an emergency. */
 .qr-chat {
+  /* The Help control is a <button>, not a link, so the shared .quick-rail rules
+     above have to name it explicitly. They did not at first: it rendered as a
+     flat rectangle with the browser's default dark button text on a navy
+     background - caught in a screenshot, not by the audit, which does not
+     measure text over a gradient. */
+  color: var(--color-white);
   border: 0;
   font: inherit;
   cursor: pointer;
@@ -2004,3 +2015,60 @@ html {
 }
 
 .hero--home h1 { color: #fff; }
+
+
+/* ---- Booking entry point (Week 25) ------------------------------------- */
+.form-choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.form-choice legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.form-choice .choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 1.25rem;
+  font-weight: 400;
+  /* Radios are small. The whole label is the target, at least 28px tall. */
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.form-choice input[type="radio"] { width: 1.15rem; height: 1.15rem; }
+
+.booking-summary {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+}
+
+.booking-summary[hidden] { display: none; }
+
+.booking-summary h2 { font-size: 1.05rem; margin: 0 0 0.75rem; }
+
+.booking-summary dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.booking-summary dt { font-weight: 600; color: var(--color-muted); }
+.booking-summary dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 520px) {
+  .booking-summary dl { grid-template-columns: 1fr; gap: 0; }
+  .booking-summary dd { margin-bottom: 0.5rem; }
+}
+
+.cta-small { padding: 0.55rem 1.1rem; font-size: 0.9rem; }
