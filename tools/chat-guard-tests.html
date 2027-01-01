@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Help assistant guardrail tests</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="section" id="main">
+    <h1>Help assistant: guardrail tests</h1>
+    <p>Runs <code>js/chat-guard.js</code> against the cases in
+      <code>tools/chat-guard.test.js</code>. Nothing is sent anywhere. Passing is
+      the minimum bar before clinical review, not the result of it.</p>
+    <p id="summary" role="status" aria-live="polite">Running&hellip;</p>
+    <table id="groups"><thead><tr><th>Group</th><th>Passed</th><th>Failed</th></tr></thead><tbody></tbody></table>
+    <h2>Failures</h2>
+    <ul id="failures"></ul>
+  </main>
+  <script src="../js/chat-guard.js"></script>
+  <script src="chat-guard.test.js"></script>
+  <script src="chat-guard-tests-run.js"></script>
+</body>
+</html>
