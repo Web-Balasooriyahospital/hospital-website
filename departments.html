@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content-Security-Policy, Week 26. A meta tag because GitHub Pages cannot send
+       headers. It cannot express frame-ancestors, so clickjacking protection
+       needs a header once the site moves somewhere that can send one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Full list of departments, clinics, and units at Balasooriya Hospital, Puttalam — from Emergency and Subfertility to Dental, Physiotherapy, and Mobile Lab services.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
   <title>Departments — Balasooriya Pvt Hospital</title>
@@ -128,7 +133,7 @@
       <div class="card"><h3>Wards &amp; Beverages</h3><p>AC and Non-AC ward options.</p></div>
       <div class="card"><h3>Branches &amp; Collecting Centers</h3><p>Additional collecting centers beyond the main Puttalam site.</p></div>
     </div>
-    <p style="margin-top:1.5rem;">Source: balasooriyahospital.lk department &amp; services menu.
+    <p class="mt-15">Source: balasooriyahospital.lk department &amp; services menu.
       Floor/location details for each department are still pending.</p>
   </section>
 

@@ -1979,3 +1979,28 @@ html {
     width: auto;
   }
 }
+
+
+/* ---- Utilities that replaced inline style attributes ----------------------
+   Added during the Week 26 security review. Every one of these used to be a
+   style="..." attribute in the markup. A Content-Security-Policy can only
+   refuse inline styles if there are none, and refusing them is what stops an
+   injected tag from restyling the page - hiding the emergency numbers, say. */
+.mt-1  { margin-top: 1rem; }
+.mt-15 { margin-top: 1.5rem; }
+.mt-2  { margin-top: 2rem; }
+
+/* The home hero. The photograph and its 55% brand-blue wash were an inline
+   style on the section; the navy overlay in .hero::before sits on top of
+   both, and the contrast figures in docs/ACCESSIBILITY_PASS.md were measured
+   without this wash, so they are conservative. */
+.hero--home {
+  background-image:
+    linear-gradient(rgba(11, 94, 168, 0.55), rgba(11, 94, 168, 0.55)),
+    url("../images/hero-home1.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.hero--home h1 { color: #fff; }

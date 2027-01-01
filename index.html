@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content-Security-Policy, Week 26. A meta tag because GitHub Pages cannot send
+       headers. It cannot express frame-ancestors, so clickjacking protection
+       needs a header once the site moves somewhere that can send one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Balasooriya Hospital, Puttalam — ISO-certified private hospital open 24 hours, 365 days a year. Emergency care, specialist consultation, surgery, laboratory, and more.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
   <title>Balasooriya Pvt Hospital</title>
@@ -59,8 +64,8 @@
 
   <main id="main" tabindex="-1">
 
-  <section class="hero" style="background-image: linear-gradient(rgba(11,94,168,0.55), rgba(11,94,168,0.55)), url('images/hero-home1.jpg'); background-size: cover; background-position: center; color: #fff;">
-    <h1 style="color: #fff;" data-i18n="home.heroTitle">The Most Reliable Private Healthcare Organization in Sri Lanka</h1>
+  <section class="hero hero--home">
+    <h1 data-i18n="home.heroTitle">The Most Reliable Private Healthcare Organization in Sri Lanka</h1>
     <p data-i18n="home.heroText">Balasooriya Hospital, Puttalam — open 24 hours, 365 days a year. Serving the North
       Western Province since 2009.</p>
     <div class="hero-actions">

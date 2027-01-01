@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Content-Security-Policy, Week 26. A meta tag because GitHub Pages cannot send
+       headers. It cannot express frame-ancestors, so clickjacking protection
+       needs a header once the site moves somewhere that can send one. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Core services at Balasooriya Hospital, Puttalam: 24/7 Emergency Treatment Unit, specialist consultation, laboratory, pharmacy, operation theater, and more.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
   <title>Services — Balasooriya Pvt Hospital</title>
@@ -85,7 +90,7 @@
         <p data-i18n="svc.ambulanceText">24/7 ambulance service — call 032-226-6266.</p>
       </div>
     </div>
-    <p style="margin-top:1.5rem;">See the full list of services and clinics on the
+    <p class="mt-15">See the full list of services and clinics on the
       <a href="departments.html" data-i18n="nav.departments">Departments</a> page.</p>
   </section>
 
