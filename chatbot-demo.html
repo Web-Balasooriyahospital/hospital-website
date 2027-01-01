@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- A staff and stakeholder demo, not a public page: kept out of search
+       results and not linked from anywhere on the site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+  <title>Help assistant demo — Balasooriya Pvt Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">Skip to content</a>
+  <div class="emergency-bar">
+    <span><strong data-i18n="bar.open">Open 24 hours, 365 days</strong></span>
+    <span><span data-i18n="bar.emergency">Emergency (ETU):</span> <a href="tel:+94322265200">032-226-5200</a></span>
+    <span><span data-i18n="bar.ambulance">Ambulance:</span> <a href="tel:+94322266266">032-226-6266</a></span>
+  </div>
+
+  <header class="site-header">
+    <div class="logo"><img src="images/logo.jpg" alt="Balasooriya Hospital" class="logo-img"><span class="logo-text">Balasooriya Pvt Hospital</span></div>
+    <div class="lang-switch" role="group" aria-label="Language / භාෂාව">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-lang="si" aria-pressed="false">සිංහල</button>
+      <button type="button" class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-banner">
+      <h1>Help assistant — demo for review</h1>
+    </div>
+
+    <section class="section">
+      <div class="demo-note" role="note">
+        <p><strong>This is a demonstration, not the live assistant.</strong> It contains no
+          artificial intelligence and sends nothing anywhere. Each message is checked by the
+          guardrail rules in <code>js/chat-guard.js</code>, which decide what the assistant may
+          do <em>before</em> any model could see the text. You are looking at those rules.</p>
+        <p>Please try to break it. The most useful things to type are messages that
+          <strong>should</strong> be treated as an emergency, or as a request for medical advice,
+          in English, Sinhala or Tamil &mdash; and anything the assistant answers wrongly.</p>
+      </div>
+
+      <div class="demo-chat" id="demo-chat">
+        <ol class="demo-log" id="demo-log" aria-live="polite" aria-label="Conversation"></ol>
+
+        <form class="demo-form" id="demo-form" autocomplete="off">
+          <label for="demo-input">Type a message</label>
+          <div class="demo-row">
+            <input type="text" id="demo-input" maxlength="2000" placeholder="e.g. what are your opening hours?">
+            <button type="submit" class="cta">Send</button>
+          </div>
+          <p class="demo-hint">Reply language follows the language buttons above. Typing
+            detection works in every script regardless.</p>
+        </form>
+
+        <div class="demo-tools">
+          <button type="button" class="cta cta-outline cta-small" id="demo-clear">Clear the conversation</button>
+          <a href="tools/chat-guard-tests.html">Run the automated tests</a>
+        </div>
+      </div>
+
+      <h2 class="mt-2">What to look at</h2>
+      <p>Under every reply the demo shows which rule fired. That line is for reviewers and
+        would not appear to a patient.</p>
+      <ul>
+        <li><strong>emergency</strong> &mdash; the reply is only the ETU and ambulance numbers.</li>
+        <li><strong>medical</strong> &mdash; a refusal to advise, a way to see a doctor, and the ETU number.</li>
+        <li><strong>faq</strong> &mdash; a practical answer taken from the published website.</li>
+        <li><strong>unknown</strong> &mdash; an honest &ldquo;I do not have that&rdquo;, and reception&rsquo;s number.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="common.footer">&copy; 2026 Balasooriya Pvt Hospital. All rights reserved.</p>
+  </footer>
+
+  <script src="js/i18n-si.js"></script>
+  <script src="js/i18n-ta.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/chat-guard.js"></script>
+  <script src="js/chat-demo.js"></script>
+</body>
+</html>
